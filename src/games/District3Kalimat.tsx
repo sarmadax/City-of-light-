@@ -334,7 +334,7 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
 
             {/* Falling Bubbles */}
             {bubbles.map((b) => {
-              const lanePercent = b.lane === 0 ? 17 : b.lane === 1 ? 50 : 83;
+              const lanePercent = b.lane === 0 ? 19 : b.lane === 1 ? 50 : 81;
               return (
                 <button
                   key={b.uid}
@@ -345,7 +345,7 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
                     left: `${lanePercent}%`,
                     transform: 'translate(-50%, 0)',
                   }}
-                  className={`absolute z-10 min-h-[44px] max-w-[140px] rounded-full border-2 px-3.5 py-2 font-cairo text-xs sm:text-sm font-bold shadow-lg transition-transform active:scale-95 ${
+                  className={`absolute z-10 min-h-[44px] max-w-[31%] sm:max-w-[165px] rounded-full border-2 px-2.5 sm:px-4 py-2 font-cairo text-xs sm:text-sm font-bold leading-snug shadow-lg transition-transform active:scale-95 ${
                     b.kind === 'good'
                       ? 'border-[#5CD68D] bg-[#5CD68D]/25 text-[#FFF8EC]'
                       : 'border-[#9B5DE5] bg-[#9B5DE5]/35 text-[#FFF8EC]'

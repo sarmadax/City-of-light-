@@ -194,10 +194,10 @@ export const MapScreen: React.FC<MapScreenProps> = ({
 
       {/* Winding Path connecting 6 Districts */}
       <section className="relative mt-5 flex-1">
-        {/* Subtle winding SVG connector visible on md+ */}
+        {/* Subtle winding SVG connector visible on lg+ 3-column grid */}
         <svg
           viewBox="0 0 800 420"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full md:block opacity-35"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block opacity-35"
           preserveAspectRatio="none"
           aria-hidden="true"
         >

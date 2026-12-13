@@ -385,8 +385,8 @@ export const District6Khuluq: React.FC<DistrictGameProps> = ({
                       <span
                         className={
                           card.kind === 'virtue'
-                            ? 'font-cairo text-base font-extrabold text-[#FFD166]'
-                            : 'font-quran text-base leading-relaxed text-[#FFF8EC]'
+                            ? 'font-cairo text-sm sm:text-base font-extrabold text-[#FFD166]'
+                            : 'font-quran-sm text-[#FFF8EC]'
                         }
                       >
                         {card.text}
