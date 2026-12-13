@@ -191,41 +191,41 @@ export const District4Ihtiram: React.FC<DistrictGameProps> = ({
       <main className="mx-auto mt-4 w-full max-w-3xl flex-1 px-3 sm:px-6">
         <div className="card-surface p-4 sm:p-6">
           {/* Group Atmosphere Meter */}
-          <div className="mb-4 rounded-2xl border border-[#2E3670] bg-[#0B1030]/70 p-3.5">
+          <div className="mb-4 rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-3.5">
             <div className="flex items-center justify-between text-sm font-cairo font-bold">
-              <span className="flex items-center gap-1.5 text-[#F15BB5]">
+              <span className="flex items-center gap-1.5 text-[#DB2777]">
                 <ShieldCheck className="h-4 w-4" />
                 <span>جو المجموعة: {moodLabel}</span>
               </span>
-              <span className="tabular-nums text-[#FFC857]">{groupMood}%</span>
+              <span className="tabular-nums text-[#C87D00]">{groupMood}%</span>
             </div>
-            <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-[#1B2150]">
+            <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-white border border-[#CBE6DF]">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{
                   width: `${groupMood}%`,
-                  backgroundColor: groupMood >= 65 ? '#5CD68D' : groupMood >= 40 ? '#FFC857' : '#FF6B6B',
+                  backgroundColor: groupMood >= 65 ? '#10B981' : groupMood >= 40 ? '#F59E0B' : '#E11D48',
                 }}
               />
             </div>
           </div>
 
           {/* Smartphone Chat Frame */}
-          <div className="mx-auto max-w-md overflow-hidden rounded-[26px] border-4 border-[#2E3670] bg-[#0B1030] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+          <div className="mx-auto max-w-md overflow-hidden rounded-[26px] border-4 border-[#CBE6DF] bg-[#F5FBF9] shadow-[0_12px_28px_rgba(15,76,92,0.12)]">
             {/* Phone Top Header */}
-            <div className="flex items-center justify-between border-b border-[#2E3670] bg-[#1B2150] px-4 py-3">
+            <div className="flex items-center justify-between border-b border-[#CBE6DF] bg-white px-4 py-3">
               <div className="flex items-center gap-2">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F15BB5]/20 text-[#F15BB5]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCE7F3] text-[#DB2777]">
                   <MessageCircle className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-cairo text-sm font-bold text-[#FFF8EC]">مجموعة طالبات الفصل</p>
-                  <p className="text-xs text-[#2EC4B6]">
+                  <p className="font-cairo text-sm font-bold text-[#15294B]">مجموعة طالبات الفصل</p>
+                  <p className="text-xs font-medium text-[#0F766E]">
                     {isTyping ? 'زميلة تكتب الآن...' : `رسالة ${Math.min(mIndex + 1, messages.length)} من ${messages.length}`}
                   </p>
                 </div>
               </div>
-              <Smartphone className="h-4 w-4 text-[#FFF8EC]/50" />
+              <Smartphone className="h-4 w-4 text-[#4A6282]" />
             </div>
 
             {/* Chat Messages Stream */}
@@ -233,28 +233,28 @@ export const District4Ihtiram: React.FC<DistrictGameProps> = ({
               {chatLog.slice(-5).map((msg) => (
                 <div
                   key={msg.id}
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-xs ${
                     msg.isMe
-                      ? 'self-end rounded-bl-sm bg-[#2EC4B6] text-[#0B1030] font-medium'
+                      ? 'self-end rounded-bl-sm bg-[#169C8D] text-white font-medium'
                       : msg.isThanks
-                      ? 'self-start rounded-br-sm border border-[#5CD68D] bg-[#5CD68D]/20 text-[#FFF8EC]'
-                      : 'self-start rounded-br-sm bg-[#1B2150] text-[#FFF8EC]'
+                      ? 'self-start rounded-br-sm border border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+                      : 'self-start rounded-br-sm border border-[#CBE6DF] bg-white text-[#15294B]'
                   }`}
                 >
-                  <p className="mb-0.5 font-cairo text-[11px] font-bold opacity-75">{msg.sender}</p>
+                  <p className="mb-0.5 font-cairo text-[11px] font-bold opacity-80">{msg.sender}</p>
                   <p>{msg.text}</p>
                 </div>
               ))}
 
               {isTyping && (
-                <div className="self-start rounded-2xl bg-[#1B2150] px-4 py-2 text-xs text-[#FFC857]">
+                <div className="self-start rounded-2xl border border-[#CBE6DF] bg-white px-4 py-2 text-xs font-bold text-[#C87D00]">
                   يكتب الآن...
                 </div>
               )}
             </div>
 
             {/* Reply options inside phone bottom */}
-            <div className="border-t border-[#2E3670] bg-[#1B2150]/90 p-3">
+            <div className="border-t border-[#CBE6DF] bg-white p-3">
               {completedChat ? (
                 <button
                   type="button"
@@ -297,19 +297,19 @@ export const District4Ihtiram: React.FC<DistrictGameProps> = ({
         </div>
 
         {/* Noor corner */}
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#2E3670] bg-[#1B2150]/85 p-3">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#CBE6DF] bg-white p-3 shadow-sm">
           <NoorSvg mood="hint" className="h-16 w-14 shrink-0" />
-          <p className="text-sm sm:text-base text-[#FFF8EC]/90">
-            <span className="font-cairo font-bold text-[#FFC857]">نور: </span>
+          <p className="text-sm sm:text-base text-[#15294B]">
+            <span className="font-cairo font-bold text-[#C87D00]">نور: </span>
             {currentMsg ? currentMsg.hint : 'موقفك الطيب صنع فرقًا حقيقيًا!'}
           </p>
         </div>
       </main>
 
       {pausedModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1030]/85 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#15294B]/50 backdrop-blur-xs p-4">
           <div className="card-surface w-full max-w-sm p-6 text-center">
-            <h2 className="font-cairo text-2xl font-bold text-[#FFC857]">استراحة مؤقتة</h2>
+            <h2 className="font-cairo text-2xl font-bold text-[#C87D00]">استراحة مؤقتة</h2>
             <div className="mt-6 flex flex-col gap-3">
               <button type="button" onClick={() => setPausedModal(false)} className="btn-game btn-primary w-full">
                 متابعة اللعب

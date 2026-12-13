@@ -312,19 +312,19 @@ export const District6Khuluq: React.FC<DistrictGameProps> = ({
       <main className="mx-auto mt-4 w-full max-w-4xl flex-1 px-3 sm:px-6">
         <div className="card-surface p-4 sm:p-6">
           {/* Top Battle Stage: Shadow shrinking + Gem Powerups */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#FFD166]/40 bg-[#0B1030]/75 p-4">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#FDE68A] bg-[#FFF9ED] p-4">
             <div className="flex items-center gap-3">
               <div className="relative flex h-20 w-20 items-center justify-center">
                 <ShadowSvg strength={shadowStrength} className="h-20 w-20" />
                 {beamFlash && (
-                  <span className="pointer-events-none absolute inset-0 rounded-full bg-[#FFC857]/40 animate-ping" />
+                  <span className="pointer-events-none absolute inset-0 rounded-full bg-[#FFC857]/50 animate-ping" />
                 )}
               </div>
               <div>
-                <p className="font-cairo text-sm font-bold text-[#FFD166]">
+                <p className="font-cairo text-sm font-bold text-[#C87D00]">
                   المواجهة الأخيرة — الجولة {round} من 3
                 </p>
-                <p className="text-sm text-[#FFF8EC]/85">
+                <p className="text-sm font-medium text-[#15294B]">
                   {round === 1
                     ? 'ذاكرة مطابقة الأخلاق بأدلتها'
                     : round === 2
@@ -338,11 +338,11 @@ export const District6Khuluq: React.FC<DistrictGameProps> = ({
               <button
                 type="button"
                 onClick={handleBuyHint}
-                className="flex h-10 items-center gap-1.5 rounded-full border border-[#FFC857]/60 bg-[#1B2150] px-3.5 font-cairo text-xs font-bold text-[#FFC857] hover:bg-[#FFC857]/15"
+                className="flex h-10 items-center gap-1.5 rounded-full border border-[#F59E0B] bg-white px-3.5 font-cairo text-xs font-bold text-[#B45309] shadow-xs hover:bg-[#FEF3C7]"
               >
                 <HelpCircle className="h-4 w-4" />
                 <span>تلميح (2</span>
-                <Gem className="h-3.5 w-3.5 text-[#2EC4B6]" />
+                <Gem className="h-3.5 w-3.5 text-[#169C8D]" />
                 <span>)</span>
               </button>
 
@@ -350,7 +350,7 @@ export const District6Khuluq: React.FC<DistrictGameProps> = ({
                 <button
                   type="button"
                   onClick={handleBuyTime}
-                  className="flex h-10 items-center gap-1.5 rounded-full border border-[#2EC4B6]/60 bg-[#1B2150] px-3.5 font-cairo text-xs font-bold text-[#2EC4B6] hover:bg-[#2EC4B6]/15"
+                  className="flex h-10 items-center gap-1.5 rounded-full border border-[#169C8D] bg-white px-3.5 font-cairo text-xs font-bold text-[#0F766E] shadow-xs hover:bg-[#EAF8F5]"
                 >
                   <Clock className="h-4 w-4" />
                   <span>+15ث (2</span>
@@ -375,24 +375,24 @@ export const District6Khuluq: React.FC<DistrictGameProps> = ({
                     onClick={() => handleCardFlip(card)}
                     className={`min-h-[100px] rounded-2xl border-2 p-3 text-center transition ${
                       isMatched
-                        ? 'border-[#5CD68D] bg-[#5CD68D]/15 text-[#FFF8EC]'
+                        ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
                         : isFlipped
-                        ? 'border-[#FFD166] bg-[#1B2150] text-[#FFF8EC]'
-                        : 'border-[#2E3670] bg-[#0B1030]/80 text-[#FFC857] hover:border-[#FFC857]'
+                        ? 'border-[#F59E0B] bg-[#FFF9ED] text-[#15294B]'
+                        : 'border-[#CBE6DF] bg-[#F1FAF7] text-[#C87D00] hover:border-[#169C8D]'
                     }`}
                   >
                     {isFlipped ? (
                       <span
                         className={
                           card.kind === 'virtue'
-                            ? 'font-cairo text-sm sm:text-base font-extrabold text-[#FFD166]'
-                            : 'font-quran-sm text-[#FFF8EC]'
+                            ? 'font-cairo text-sm sm:text-base font-extrabold text-[#B45309]'
+                            : 'font-quran-sm text-[#15294B]'
                         }
                       >
                         {card.text}
                       </span>
                     ) : (
-                      <Crown className="mx-auto h-6 w-6 opacity-60" />
+                      <Crown className="mx-auto h-6 w-6 opacity-70" />
                     )}
                   </button>
                 );
@@ -403,20 +403,20 @@ export const District6Khuluq: React.FC<DistrictGameProps> = ({
           {/* Round 2: Hadith Word Ordering */}
           {round === 2 && orderPuzzles[orderIdx] && (
             <div className="space-y-5">
-              <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/65 p-4 text-center">
-                <p className="font-cairo text-sm text-[#2EC4B6]">
+              <div className="rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-4 text-center">
+                <p className="font-cairo text-sm font-bold text-[#0F766E]">
                   رتّبي كلمات الحديث ({orderIdx + 1}/{orderPuzzles.length})
                 </p>
-                <div className="mt-4 flex min-h-[68px] flex-wrap items-center justify-center gap-2 rounded-xl border border-dashed border-[#FFD166]/60 bg-[#1B2150]/50 p-3">
+                <div className="mt-4 flex min-h-[68px] flex-wrap items-center justify-center gap-2 rounded-xl border border-dashed border-[#F59E0B] bg-white p-3">
                   {chosenWords.length === 0 ? (
-                    <span className="text-sm text-[#FFF8EC]/50">اضغطي على الكلمات بالأسفل لترتيبها هنا</span>
+                    <span className="text-sm text-[#4A6282]">اضغطي على الكلمات بالأسفل لترتيبها هنا</span>
                   ) : (
                     chosenWords.map((w) => (
                       <button
                         key={w.id}
                         type="button"
                         onClick={() => handleReturnWord(w)}
-                        className="rounded-xl bg-[#FFD166] px-4 py-2 font-cairo text-base font-bold text-[#0B1030]"
+                        className="rounded-xl bg-[#FFC857] px-4 py-2 font-cairo text-base font-bold text-[#15294B] shadow-xs"
                       >
                         {w.word}
                       </button>
@@ -454,11 +454,11 @@ export const District6Khuluq: React.FC<DistrictGameProps> = ({
           {/* Round 3: Rapid Questions */}
           {round === 3 && rapidQuestions[rIdx] && (
             <div className="space-y-5">
-              <div className="rounded-2xl border border-[#FFD166]/50 bg-[#0B1030]/75 p-5 text-center">
-                <p className="font-cairo text-sm text-[#2EC4B6]">
+              <div className="rounded-2xl border border-[#FDE68A] bg-[#FFF9ED] p-5 text-center">
+                <p className="font-cairo text-sm font-bold text-[#0F766E]">
                   المواجهة السريعة ({rIdx + 1}/{rapidQuestions.length})
                 </p>
-                <h2 className="mt-2 font-cairo text-2xl font-extrabold text-[#FFF8EC]">
+                <h2 className="mt-2 font-cairo text-2xl font-extrabold text-[#15294B]">
                   {rapidQuestions[rIdx].question}
                 </h2>
               </div>
@@ -488,19 +488,19 @@ export const District6Khuluq: React.FC<DistrictGameProps> = ({
         </div>
 
         {/* Noor corner */}
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#2E3670] bg-[#1B2150]/85 p-3">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#CBE6DF] bg-white p-3 shadow-sm">
           <NoorSvg mood="encourage" className="h-16 w-14 shrink-0" />
-          <p className="text-sm sm:text-base text-[#FFF8EC]/90">
-            <span className="font-cairo font-bold text-[#FFC857]">نور: </span>
+          <p className="text-sm sm:text-base text-[#15294B]">
+            <span className="font-cairo font-bold text-[#C87D00]">نور: </span>
             {hintMessage}
           </p>
         </div>
       </main>
 
       {pausedModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1030]/85 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#15294B]/50 backdrop-blur-xs p-4">
           <div className="card-surface w-full max-w-sm p-6 text-center">
-            <h2 className="font-cairo text-2xl font-bold text-[#FFC857]">استراحة مؤقتة</h2>
+            <h2 className="font-cairo text-2xl font-bold text-[#C87D00]">استراحة مؤقتة</h2>
             <div className="mt-6 flex flex-col gap-3">
               <button type="button" onClick={() => setPausedModal(false)} className="btn-game btn-primary w-full">
                 متابعة اللعب

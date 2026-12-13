@@ -36,7 +36,7 @@ export const HeroSetupScreen: React.FC<HeroSetupScreenProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-full border border-[#2E3670] bg-[#1B2150] px-4 py-2 font-cairo text-sm font-bold text-[#FFF8EC] hover:border-[#FFC857]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#CBE6DF] bg-white px-4 py-2 font-cairo text-sm font-bold text-[#15294B] shadow-xs hover:border-[#169C8D]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>رجوع</span>
@@ -44,21 +44,21 @@ export const HeroSetupScreen: React.FC<HeroSetupScreenProps> = ({
       </div>
 
       <form onSubmit={handleSubmit} className="card-surface p-5 sm:p-8">
-        <h1 className="font-cairo text-2xl sm:text-[32px] font-extrabold text-[#FFC857] text-center">
+        <h1 className="font-cairo text-2xl sm:text-[32px] font-extrabold text-[#C87D00] text-center">
           صمّمي بطلتكِ
         </h1>
-        <p className="mt-1 text-center text-base text-[#FFF8EC]/80">
+        <p className="mt-1 text-center text-base text-[#4A6282]">
           اختاري لون حجابك واسمك المستعار ومرحلتك الدراسية لتبدئي رحلة الإضاءة.
         </p>
 
         <div className="mt-6 grid gap-6 md:grid-cols-[200px_1fr] md:items-center">
           {/* Live Heroine Preview */}
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#2E3670] bg-[#0B1030]/60 p-4">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-4">
             <HeroineSvg hijabColor={hijabColor} mood="happy" className="h-40 w-32" />
-            <p className="mt-2 font-cairo text-base font-bold text-[#FFC857]">
+            <p className="mt-2 font-cairo text-base font-bold text-[#15294B]">
               {nickname.trim() || 'حاملة النور'}
             </p>
-            <p className="text-xs text-[#FFF8EC]/70">
+            <p className="text-xs font-medium text-[#0F766E]">
               {stage === 'middle' ? CREDITS.middleSchool : CREDITS.highSchool}
             </p>
           </div>
@@ -67,7 +67,7 @@ export const HeroSetupScreen: React.FC<HeroSetupScreenProps> = ({
           <div className="space-y-5">
             {/* Nickname */}
             <div>
-              <label htmlFor="hero-nickname" className="block font-cairo text-base font-bold text-[#FFF8EC]">
+              <label htmlFor="hero-nickname" className="block font-cairo text-base font-bold text-[#15294B]">
                 الاسم المستعار
               </label>
               <input
@@ -80,14 +80,14 @@ export const HeroSetupScreen: React.FC<HeroSetupScreenProps> = ({
                   setError('');
                 }}
                 placeholder="مثال: سارة النور"
-                className="mt-2 min-h-[52px] w-full rounded-2xl border border-[#2E3670] bg-[#0B1030]/80 px-4 text-lg text-[#FFF8EC] placeholder:text-[#FFF8EC]/40 focus:border-[#FFC857] focus:outline-none"
+                className="mt-2 min-h-[52px] w-full rounded-2xl border border-[#CBE6DF] bg-[#F9FDFC] px-4 text-lg text-[#15294B] placeholder:text-[#4A6282]/55 focus:border-[#169C8D] focus:bg-white focus:outline-none"
               />
-              {error && <p className="mt-1.5 text-sm font-bold text-[#FF6B6B]">{error}</p>}
+              {error && <p className="mt-1.5 text-sm font-bold text-[#E11D48]">{error}</p>}
             </div>
 
             {/* 6 Hijab colors */}
             <div>
-              <span className="block font-cairo text-base font-bold text-[#FFF8EC]">
+              <span className="block font-cairo text-base font-bold text-[#15294B]">
                 لون الحجاب (6 ألوان)
               </span>
               <div className="mt-2.5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
@@ -99,13 +99,13 @@ export const HeroSetupScreen: React.FC<HeroSetupScreenProps> = ({
                       type="button"
                       onClick={() => setHijabColor(color.id)}
                       className={`flex h-12 items-center justify-center rounded-xl border-2 transition ${
-                        selected ? 'border-[#FFC857] scale-105' : 'border-[#2E3670]'
+                        selected ? 'border-[#15294B] scale-105 shadow-md' : 'border-white shadow-xs'
                       }`}
                       style={{ backgroundColor: color.main }}
                       aria-label={color.label}
                       title={color.label}
                     >
-                      {selected && <Check className="h-5 w-5 text-[#0B1030]" strokeWidth={3} />}
+                      {selected && <Check className="h-5 w-5 text-[#15294B]" strokeWidth={3} />}
                     </button>
                   );
                 })}
@@ -114,7 +114,7 @@ export const HeroSetupScreen: React.FC<HeroSetupScreenProps> = ({
 
             {/* Stage selector */}
             <div>
-              <span className="block font-cairo text-base font-bold text-[#FFF8EC]">
+              <span className="block font-cairo text-base font-bold text-[#15294B]">
                 المرحلة الدراسية
               </span>
               <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
@@ -123,24 +123,24 @@ export const HeroSetupScreen: React.FC<HeroSetupScreenProps> = ({
                   onClick={() => setStage('middle')}
                   className={`min-h-[56px] rounded-2xl border-2 px-4 py-3 text-right transition ${
                     stage === 'middle'
-                      ? 'border-[#2EC4B6] bg-[#2EC4B6]/15 text-[#FFF8EC]'
-                      : 'border-[#2E3670] bg-[#0B1030]/60 text-[#FFF8EC]/80'
+                      ? 'border-[#169C8D] bg-[#EAF8F5] text-[#15294B]'
+                      : 'border-[#CBE6DF] bg-white text-[#4A6282] hover:border-[#169C8D]/50'
                   }`}
                 >
                   <p className="font-cairo text-base font-bold">المرحلة المتوسطة</p>
-                  <p className="text-xs text-[#FFC857]">{CREDITS.middleSchool}</p>
+                  <p className="text-xs font-bold text-[#C87D00]">{CREDITS.middleSchool}</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => setStage('high')}
                   className={`min-h-[56px] rounded-2xl border-2 px-4 py-3 text-right transition ${
                     stage === 'high'
-                      ? 'border-[#2EC4B6] bg-[#2EC4B6]/15 text-[#FFF8EC]'
-                      : 'border-[#2E3670] bg-[#0B1030]/60 text-[#FFF8EC]/80'
+                      ? 'border-[#169C8D] bg-[#EAF8F5] text-[#15294B]'
+                      : 'border-[#CBE6DF] bg-white text-[#4A6282] hover:border-[#169C8D]/50'
                   }`}
                 >
                   <p className="font-cairo text-base font-bold">المرحلة الثانوية</p>
-                  <p className="text-xs text-[#FFC857]">{CREDITS.highSchool}</p>
+                  <p className="text-xs font-bold text-[#C87D00]">{CREDITS.highSchool}</p>
                 </button>
               </div>
             </div>

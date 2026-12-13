@@ -34,18 +34,18 @@ export const DistrictResultScreen: React.FC<DistrictResultScreenProps> = ({
   return (
     <div className="animate-screen mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-4 py-6 sm:px-8">
       <div className="card-surface p-5 text-center sm:p-8">
-        <p className="font-cairo text-sm font-bold text-[#5CD68D]">أضاء {district.name} بنور أفعالك!</p>
-        <h1 className="mt-1 font-cairo text-2xl sm:text-[32px] font-extrabold text-[#FFC857]">
+        <p className="font-cairo text-sm font-bold text-[#059669]">أضاء {district.name} بنور أفعالك!</p>
+        <h1 className="mt-1 font-cairo text-2xl sm:text-[32px] font-extrabold text-[#C87D00]">
           إنجاز رائع!
         </h1>
 
         {/* Lit district illustration (2s illuminate animation) */}
-        <div className="mt-4 rounded-2xl border border-[#FFC857]/40 bg-[#0B1030]/60 p-3">
+        <div className="mt-4 rounded-2xl border border-[#FDE68A] bg-[#FFF9ED] p-3">
           <DistrictSceneSvg id={district.id} lit justLit className="h-36 w-full" />
         </div>
 
         {/* Success quote */}
-        <p className="mt-4 text-[18px] leading-relaxed text-[#FFF8EC]">
+        <p className="mt-4 text-[18px] leading-relaxed text-[#15294B]">
           {district.successQuoteSpeaker ? `${district.successQuoteSpeaker}: ` : ''}
           {district.successQuote}
         </p>
@@ -56,7 +56,7 @@ export const DistrictResultScreen: React.FC<DistrictResultScreenProps> = ({
             <Star
               key={s}
               className={`h-10 w-10 transition-transform ${
-                s <= stars ? 'fill-[#FFC857] text-[#FFC857] scale-110 drop-shadow-[0_0_12px_rgba(255,200,87,0.6)]' : 'text-[#2E3670]'
+                s <= stars ? 'fill-[#FFC857] text-[#E09600] scale-110 drop-shadow-[0_4px_10px_rgba(224,150,0,0.35)]' : 'text-[#CBD5E1]'
               }`}
               strokeWidth={2}
             />
@@ -65,23 +65,23 @@ export const DistrictResultScreen: React.FC<DistrictResultScreenProps> = ({
 
         {/* Metrics */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/60 p-3">
-            <p className="text-xs text-[#FFF8EC]/70">الجواهر المكتسبة</p>
-            <p className="mt-1 flex items-center justify-center gap-1.5 font-cairo text-2xl font-extrabold text-[#2EC4B6] tabular-nums">
-              <Gem className="h-5 w-5" />
+          <div className="rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-3">
+            <p className="text-xs font-medium text-[#4A6282]">الجواهر المكتسبة</p>
+            <p className="mt-1 flex items-center justify-center gap-1.5 font-cairo text-2xl font-extrabold text-[#0F766E] tabular-nums">
+              <Gem className="h-5 w-5 text-[#169C8D]" />
               <span>+{gemsEarned}</span>
             </p>
           </div>
-          <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/60 p-3">
-            <p className="text-xs text-[#FFF8EC]/70">دقة الأداء</p>
-            <p className="mt-1 font-cairo text-2xl font-extrabold text-[#FFC857] tabular-nums">
+          <div className="rounded-2xl border border-[#FDE68A] bg-[#FFF9ED] p-3">
+            <p className="text-xs font-medium text-[#4A6282]">دقة الأداء</p>
+            <p className="mt-1 font-cairo text-2xl font-extrabold text-[#C87D00] tabular-nums">
               {accuracy}%
             </p>
           </div>
-          <div className="col-span-2 rounded-2xl border border-[#2E3670] bg-[#0B1030]/60 p-3 sm:col-span-1">
-            <p className="text-xs text-[#FFF8EC]/70">الوسام</p>
-            <p className="mt-1 flex items-center justify-center gap-1 font-cairo text-base font-bold text-[#5CD68D]">
-              <Award className="h-5 w-5 text-[#FFC857]" />
+          <div className="col-span-2 rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] p-3 sm:col-span-1">
+            <p className="text-xs font-medium text-[#4A6282]">الوسام</p>
+            <p className="mt-1 flex items-center justify-center gap-1 font-cairo text-base font-bold text-[#065F46]">
+              <Award className="h-5 w-5 text-[#E09600]" />
               <span>{streakBadgeEarned ? `${district.badgeTitle} + تتابع` : district.badgeTitle}</span>
             </p>
           </div>
@@ -115,7 +115,7 @@ export const DistrictResultScreen: React.FC<DistrictResultScreenProps> = ({
             onClick={onShowLightCard}
             className="btn-game btn-secondary flex items-center justify-center gap-2 px-6 text-base"
           >
-            <BookOpen className="h-4 w-4 text-[#FFC857]" />
+            <BookOpen className="h-4 w-4 text-[#C87D00]" />
             <span>بطاقة النور</span>
           </button>
         </div>
@@ -123,7 +123,7 @@ export const DistrictResultScreen: React.FC<DistrictResultScreenProps> = ({
         <button
           type="button"
           onClick={onBackToMap}
-          className="mt-4 font-cairo text-sm text-[#FFF8EC]/70 hover:text-[#FFC857]"
+          className="mt-4 font-cairo text-sm font-bold text-[#4A6282] hover:text-[#169C8D]"
         >
           العودة إلى الخريطة
         </button>

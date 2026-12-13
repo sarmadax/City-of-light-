@@ -49,71 +49,71 @@ export const MapScreen: React.FC<MapScreenProps> = ({
   return (
     <div className="animate-screen mx-auto flex min-h-screen max-w-5xl flex-col px-3 py-4 sm:px-6 sm:py-6">
       {/* Top Bar */}
-      <header className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[#2E3670] bg-[#1B2150]/95 px-3 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:px-5">
+      <header className="flex flex-wrap items-center justify-between gap-2 rounded-[22px] border border-[#CBE6DF] bg-white/95 px-3 py-2.5 shadow-[0_6px_20px_rgba(15,76,92,0.08)] sm:px-5">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onGoStart}
-            className="font-cairo text-lg font-extrabold text-[#FFC857] hover:underline"
+            className="font-cairo text-lg font-extrabold text-[#C87D00] hover:underline"
           >
             مدينة النور
           </button>
-          <span className="hidden text-xs text-[#FFF8EC]/65 sm:inline">
+          <span className="hidden text-xs font-medium text-[#4A6282] sm:inline">
             {progress.profile?.stage === 'high' ? CREDITS.highSchool : CREDITS.middleSchool}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-full bg-[#0B1030]/70 px-3 py-1.5 font-cairo text-sm font-bold text-[#FFC857] tabular-nums">
-            <Gem className="h-4 w-4 text-[#2EC4B6]" />
+          <div className="flex items-center gap-1.5 rounded-full border border-[#CBE6DF] bg-[#F1FAF7] px-3 py-1.5 font-cairo text-sm font-bold text-[#0F766E] tabular-nums">
+            <Gem className="h-4 w-4 text-[#169C8D]" />
             <span>{progress.gems}</span>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-full bg-[#0B1030]/70 px-3 py-1.5 font-cairo text-sm font-bold text-[#FFF8EC] tabular-nums">
-            <Award className="h-4 w-4 text-[#FFC857]" />
+          <div className="flex items-center gap-1.5 rounded-full border border-[#FDE68A] bg-[#FFF9ED] px-3 py-1.5 font-cairo text-sm font-bold text-[#B45309] tabular-nums">
+            <Award className="h-4 w-4 text-[#E09600]" />
             <span>{progress.badges.length}</span>
           </div>
 
           <button
             type="button"
             onClick={onOpenHero}
-            className="flex h-10 items-center gap-1.5 rounded-full border border-[#2E3670] bg-[#0B1030]/70 px-3 font-cairo text-xs font-bold text-[#FFF8EC] hover:border-[#FFC857]"
+            className="flex h-10 items-center gap-1.5 rounded-full border border-[#CBE6DF] bg-white px-3 font-cairo text-xs font-bold text-[#15294B] hover:border-[#169C8D]"
             title="تعديل البطلة"
           >
-            <UserCog className="h-4 w-4 text-[#2EC4B6]" />
+            <UserCog className="h-4 w-4 text-[#169C8D]" />
             <span className="hidden sm:inline">{progress.profile?.nickname || 'البطلة'}</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenNotebook}
-            className="flex h-10 items-center gap-1.5 rounded-full border border-[#2E3670] bg-[#0B1030]/70 px-3 font-cairo text-xs font-bold text-[#FFF8EC] hover:border-[#FFC857]"
+            className="flex h-10 items-center gap-1.5 rounded-full border border-[#CBE6DF] bg-white px-3 font-cairo text-xs font-bold text-[#15294B] hover:border-[#C87D00]"
             title="دفتر النور"
           >
-            <BookMarked className="h-4 w-4 text-[#FFC857]" />
+            <BookMarked className="h-4 w-4 text-[#C87D00]" />
             <span className="hidden sm:inline">دفتر النور</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenClassChallenge}
-            className="flex h-10 items-center gap-1.5 rounded-full border border-[#2E3670] bg-[#0B1030]/70 px-3 font-cairo text-xs font-bold text-[#FFF8EC] hover:border-[#FFC857]"
+            className="flex h-10 items-center gap-1.5 rounded-full border border-[#CBE6DF] bg-white px-3 font-cairo text-xs font-bold text-[#15294B] hover:border-[#8B5CF6]"
             title="تحدي الفصل ولوحة المعلمة"
           >
-            <Users className="h-4 w-4 text-[#9B5DE5]" />
+            <Users className="h-4 w-4 text-[#7C3AED]" />
             <span className="hidden sm:inline">تحدي الفصل</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleMute}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2E3670] bg-[#0B1030]/70 text-[#FFF8EC] hover:border-[#FFC857]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CBE6DF] bg-white text-[#15294B] hover:border-[#169C8D]"
             aria-label={progress.muted ? 'تشغيل الصوت' : 'كتم الصوت'}
           >
             {progress.muted ? (
-              <VolumeX className="h-4 w-4 text-[#FF6B6B]" />
+              <VolumeX className="h-4 w-4 text-[#E11D48]" />
             ) : (
-              <Volume2 className="h-4 w-4 text-[#2EC4B6]" />
+              <Volume2 className="h-4 w-4 text-[#169C8D]" />
             )}
           </button>
         </div>
@@ -121,13 +121,13 @@ export const MapScreen: React.FC<MapScreenProps> = ({
 
       {/* Class Challenge active team banner */}
       {currentTeam && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#2EC4B6]/50 bg-[#1B2150] px-4 py-2.5">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#169C8D]/40 bg-white px-4 py-2.5 shadow-sm">
           <div className="flex items-center gap-2">
             <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: currentTeam.color }} />
-            <span className="font-cairo text-sm font-bold text-[#FFF8EC]">
-              دور: <span className="text-[#FFC857]">{currentTeam.name}</span>
+            <span className="font-cairo text-sm font-bold text-[#15294B]">
+              دور: <span className="text-[#C87D00]">{currentTeam.name}</span>
             </span>
-            <span className="text-xs text-[#FFF8EC]/70">· رمز الفصل: {progress.classChallenge.roomCode}</span>
+            <span className="text-xs text-[#4A6282]">· رمز الفصل: {progress.classChallenge.roomCode}</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {progress.classChallenge.teams.map((t, idx) => (
@@ -137,8 +137,8 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                 onClick={() => onSelectTeam(idx)}
                 className={`rounded-full px-3 py-1 font-cairo text-xs font-bold transition ${
                   idx === progress.classChallenge.currentTeamIndex
-                    ? 'bg-[#2EC4B6] text-[#0B1030]'
-                    : 'bg-[#0B1030]/60 text-[#FFF8EC]/80 hover:text-[#FFF8EC]'
+                    ? 'bg-[#169C8D] text-white'
+                    : 'bg-[#F1FAF7] text-[#4A6282] hover:text-[#15294B]'
                 }`}
               >
                 {t.name}
@@ -149,7 +149,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
       )}
 
       {/* Shadow at top of map + Heroine status */}
-      <section className="mt-4 flex flex-col items-center justify-between gap-4 rounded-[20px] border border-[#2E3670] bg-[#1B2150]/85 p-4 sm:flex-row sm:px-6">
+      <section className="mt-4 flex flex-col items-center justify-between gap-4 rounded-[22px] border border-[#CBE6DF] bg-white p-4 shadow-[0_8px_24px_rgba(15,76,92,0.07)] sm:flex-row sm:px-6">
         <div className="flex items-center gap-4">
           <HeroineSvg
             hijabColor={progress.profile?.hijabColor ?? 'teal'}
@@ -157,16 +157,16 @@ export const MapScreen: React.FC<MapScreenProps> = ({
             className="h-24 w-20 shrink-0"
           />
           <div>
-            <h1 className="font-cairo text-xl sm:text-2xl font-extrabold text-[#FFC857]">
+            <h1 className="font-cairo text-xl sm:text-2xl font-extrabold text-[#C87D00]">
               خريطة مدينة النور
             </h1>
-            <p className="mt-1 text-sm sm:text-base text-[#FFF8EC]/85">
+            <p className="mt-1 text-sm sm:text-base text-[#2D4568]">
               {allCompleted
                 ? 'أضاءت الأحياء الستة! يمكنك الآن استلام شهادة «سفيرة الأخلاق».'
                 : `أضأتِ ${completedCount} من 6 أحياء. افتحي الأحياء بالترتيب ليصغر الظل!`}
             </p>
             {progress.badges.length > 0 && (
-              <p className="mt-1 text-xs text-[#2EC4B6]">
+              <p className="mt-1 text-xs font-bold text-[#0F766E]">
                 الأوسمة: {progress.badges.join(' · ')}
               </p>
             )}
@@ -184,9 +184,9 @@ export const MapScreen: React.FC<MapScreenProps> = ({
               <span>شهادة سفيرة الأخلاق</span>
             </button>
           ) : (
-            <div className="flex flex-col items-center rounded-2xl bg-[#0B1030]/60 px-4 py-2">
+            <div className="flex flex-col items-center rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2">
               <ShadowSvg strength={shadowStrength} className="h-16 w-16" />
-              <span className="font-cairo text-xs text-[#FFF8EC]/70">قوة الظل تتراجع</span>
+              <span className="font-cairo text-xs font-bold text-[#5B3788]">قوة الظل تتراجع</span>
             </div>
           )}
         </div>
@@ -197,14 +197,14 @@ export const MapScreen: React.FC<MapScreenProps> = ({
         {/* Subtle winding SVG connector visible on lg+ 3-column grid */}
         <svg
           viewBox="0 0 800 420"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block opacity-35"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block opacity-45"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <path
             d="M 140 90 C 300 90, 500 90, 660 90 C 740 90, 740 240, 660 240 C 500 240, 300 240, 140 240 C 60 240, 60 360, 140 360"
             fill="none"
-            stroke="#FFC857"
+            stroke="#E09600"
             strokeWidth="4"
             strokeDasharray="10 10"
             strokeLinecap="round"
@@ -225,8 +225,8 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                 onClick={() => onSelectDistrict(id)}
                 className={`card-surface group relative flex flex-col justify-between p-4 text-right transition duration-200 ${
                   unlocked
-                    ? 'hover:-translate-y-1 hover:border-[#FFC857] cursor-pointer'
-                    : 'opacity-55 cursor-not-allowed'
+                    ? 'hover:-translate-y-1 hover:border-[#169C8D] cursor-pointer'
+                    : 'opacity-65 cursor-not-allowed bg-[#F8FAFC]'
                 }`}
               >
                 {/* Header row */}
@@ -235,35 +235,35 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                     <span
                       className="flex h-10 w-10 items-center justify-center rounded-xl"
                       style={{
-                        backgroundColor: state.completed ? `${meta.color}25` : '#0B1030',
-                        border: `1.5px solid ${state.completed ? meta.color : '#2E3670'}`,
+                        backgroundColor: state.completed ? `${meta.color}22` : '#F1FAF7',
+                        border: `1.5px solid ${state.completed ? meta.color : '#CBE6DF'}`,
                       }}
                     >
                       <DistrictIcon
                         id={id}
-                        color={state.completed ? meta.color : '#FFF8EC'}
+                        color={state.completed ? meta.color : '#15294B'}
                         className="h-5 w-5"
                       />
                     </span>
                     <div>
-                      <p className="font-cairo text-xs text-[#FFF8EC]/65">
+                      <p className="font-cairo text-xs font-medium text-[#4A6282]">
                         الحي {id} · {meta.gameTypeLabel}
                       </p>
-                      <h2 className="font-cairo text-lg font-bold text-[#FFF8EC] group-hover:text-[#FFC857]">
+                      <h2 className="font-cairo text-lg font-bold text-[#15294B] group-hover:text-[#0F766E]">
                         {meta.name}
                       </h2>
                     </div>
                   </div>
 
                   {!unlocked && (
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1030]/80 text-[#FFF8EC]/60">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E2E8F0] text-[#64748B]">
                       <Lock className="h-4 w-4" />
                     </span>
                   )}
                 </div>
 
                 {/* District SVG Scene */}
-                <div className="my-3 overflow-hidden rounded-xl border border-[#2E3670]/80 bg-[#0B1030]/55 p-2">
+                <div className="my-3 overflow-hidden rounded-xl border border-[#CBE6DF] bg-[#F1FAF7] p-2">
                   <DistrictSceneSvg id={id} lit={state.completed} className="h-28 w-full" />
                 </div>
 
@@ -275,8 +275,8 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                         key={s}
                         className={`h-5 w-5 ${
                           s <= state.stars
-                            ? 'fill-[#FFC857] text-[#FFC857]'
-                            : 'text-[#2E3670]'
+                            ? 'fill-[#FFC857] text-[#E09600]'
+                            : 'text-[#CBD5E1]'
                         }`}
                         strokeWidth={2}
                       />
@@ -285,7 +285,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
 
                   <span
                     className="font-cairo text-sm font-bold"
-                    style={{ color: unlocked ? (state.completed ? '#5CD68D' : '#2EC4B6') : '#94A3B8' }}
+                    style={{ color: unlocked ? (state.completed ? '#059669' : '#0F766E') : '#64748B' }}
                   >
                     {!unlocked ? 'مغلق' : state.completed ? 'مضيء · أعيدي اللعب' : 'ابدئي الآن'}
                   </span>

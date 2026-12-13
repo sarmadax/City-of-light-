@@ -285,12 +285,12 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
       <main className="mx-auto mt-4 w-full max-w-4xl flex-1 px-3 sm:px-6">
         <div className="card-surface p-4 sm:p-6">
           {/* Factory Header & Power-up */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2E3670] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CBE6DF] pb-3">
             <div>
-              <h1 className="font-cairo text-xl font-bold text-[#FFC857]">
+              <h1 className="font-cairo text-xl font-bold text-[#C87D00]">
                 تنقية الكلمات ({purifiedCount}/{TARGET_PURIFIED})
               </h1>
-              <p className="text-xs text-[#2EC4B6]">
+              <p className="text-xs font-bold text-[#0F766E]">
                 التتابع: {streak} {streak >= 3 ? '· مضاعفة النقاط ×2 مفعّلة!' : ''}
               </p>
             </div>
@@ -301,7 +301,7 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
               onClick={activateSilentPower}
               className="btn-game btn-secondary flex items-center gap-2 px-4 text-sm"
             >
-              <PauseCircle className="h-4 w-4 text-[#FFC857]" />
+              <PauseCircle className="h-4 w-4 text-[#C87D00]" />
               <span>
                 {freezeSeconds > 0
                   ? `الصمت الحكيم (${freezeSeconds}ث)`
@@ -312,23 +312,23 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
 
           {/* Status Feedback Bar */}
           <div
-            className={`mt-3 rounded-xl border px-4 py-2.5 text-sm sm:text-base ${
+            className={`mt-3 rounded-xl border px-4 py-2.5 text-sm sm:text-base font-medium ${
               statusBanner.tone === 'good'
-                ? 'border-[#5CD68D] bg-[#5CD68D]/15 text-[#FFF8EC]'
+                ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
                 : statusBanner.tone === 'warn'
-                ? 'border-[#FF6B6B] bg-[#FF6B6B]/15 text-[#FFF8EC]'
-                : 'border-[#2E3670] bg-[#0B1030]/60 text-[#FFF8EC]/90'
+                ? 'border-[#F43F5E] bg-[#FFF1F2] text-[#881337]'
+                : 'border-[#CBE6DF] bg-[#F1FAF7] text-[#15294B]'
             }`}
           >
             {statusBanner.text}
           </div>
 
           {/* Playfield with Pipes & Falling Bubbles & Basket */}
-          <div className="relative mt-4 h-[350px] overflow-hidden rounded-2xl border border-[#2E3670] bg-[#0B1030]/85 sm:h-[380px]">
+          <div className="relative mt-4 h-[350px] overflow-hidden rounded-2xl border border-[#CBE6DF] bg-gradient-to-b from-[#EAF8F5] via-[#F7FCFA] to-[#FFF9ED] sm:h-[380px]">
             {/* Top Pipes */}
             <div className="grid grid-cols-3 gap-2 px-4 pt-0">
               {[0, 1, 2].map((lane) => (
-                <div key={lane} className="mx-auto h-5 w-14 rounded-b-xl bg-[#9B5DE5]/60 border-x border-b border-[#9B5DE5]" />
+                <div key={lane} className="mx-auto h-5 w-14 rounded-b-xl bg-[#DDD6FE] border-x border-b border-[#8B5CF6]" />
               ))}
             </div>
 
@@ -345,10 +345,10 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
                     left: `${lanePercent}%`,
                     transform: 'translate(-50%, 0)',
                   }}
-                  className={`absolute z-10 min-h-[44px] max-w-[31%] sm:max-w-[165px] rounded-full border-2 px-2.5 sm:px-4 py-2 font-cairo text-xs sm:text-sm font-bold leading-snug shadow-lg transition-transform active:scale-95 ${
+                  className={`absolute z-10 min-h-[44px] max-w-[31%] sm:max-w-[165px] rounded-full border-2 px-2.5 sm:px-4 py-2 font-cairo text-xs sm:text-sm font-bold leading-snug shadow-md transition-transform active:scale-95 ${
                     b.kind === 'good'
-                      ? 'border-[#5CD68D] bg-[#5CD68D]/25 text-[#FFF8EC]'
-                      : 'border-[#9B5DE5] bg-[#9B5DE5]/35 text-[#FFF8EC]'
+                      ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+                      : 'border-[#8B5CF6] bg-[#F5F3FF] text-[#4C1D95]'
                   }`}
                 >
                   {b.text}
@@ -357,9 +357,9 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
             })}
 
             {/* Bottom Conveyor & Kind Basket */}
-            <div className="absolute inset-x-0 bottom-0 flex h-14 items-center justify-center border-t border-[#2E3670] bg-[#1B2150]/95">
-              <div className="flex items-center gap-2 font-cairo text-sm font-bold text-[#5CD68D]">
-                <Heart className="h-4 w-4 text-[#FFC857]" />
+            <div className="absolute inset-x-0 bottom-0 flex h-14 items-center justify-center border-t border-[#CBE6DF] bg-white/95">
+              <div className="flex items-center gap-2 font-cairo text-sm font-bold text-[#059669]">
+                <Heart className="h-4 w-4 text-[#E09600]" />
                 <span>سلة الكلمات الطيبة</span>
               </div>
             </div>
@@ -367,10 +367,10 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
         </div>
 
         {/* Noor corner */}
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#2E3670] bg-[#1B2150]/85 p-3">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#CBE6DF] bg-white p-3 shadow-sm">
           <NoorSvg mood="encourage" className="h-16 w-14 shrink-0" />
-          <p className="text-sm sm:text-base text-[#FFF8EC]/90">
-            <span className="font-cairo font-bold text-[#FFC857]">نور: </span>
+          <p className="text-sm sm:text-base text-[#15294B]">
+            <span className="font-cairo font-bold text-[#C87D00]">نور: </span>
             الكلمة الطيبة صدقة! حوّلي كل عبارة جارحة قبل أن تصل إلى السير.
           </p>
         </div>
@@ -378,13 +378,13 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
 
       {/* Transform modal when tapping a hurtful bubble */}
       {activeTransform && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1030]/85 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#15294B]/50 backdrop-blur-xs p-4">
           <div className="animate-screen card-surface w-full max-w-md p-6">
-            <p className="font-cairo text-sm font-bold text-[#9B5DE5]">تنقية العبارة</p>
-            <h2 className="mt-1 font-cairo text-xl font-bold text-[#FF6B6B]">
+            <p className="font-cairo text-sm font-bold text-[#7C3AED]">تنقية العبارة</p>
+            <h2 className="mt-1 font-cairo text-xl font-bold text-[#E11D48]">
               «{activeTransform.bubble.text}»
             </h2>
-            <p className="mt-2 text-sm text-[#FFF8EC]/80">اختاري البديل المهذب الأجمل:</p>
+            <p className="mt-2 text-sm text-[#4A6282]">اختاري البديل المهذب الأجمل:</p>
             <div className="mt-4 grid gap-2.5">
               {activeTransform.options.map((opt) => (
                 <button
@@ -402,9 +402,9 @@ export const District3Kalimat: React.FC<DistrictGameProps> = ({
       )}
 
       {pausedModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1030]/85 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#15294B]/50 backdrop-blur-xs p-4">
           <div className="card-surface w-full max-w-sm p-6 text-center">
-            <h2 className="font-cairo text-2xl font-bold text-[#FFC857]">استراحة مؤقتة</h2>
+            <h2 className="font-cairo text-2xl font-bold text-[#C87D00]">استراحة مؤقتة</h2>
             <div className="mt-6 flex flex-col gap-3">
               <button type="button" onClick={() => setPausedModal(false)} className="btn-game btn-primary w-full">
                 متابعة اللعب

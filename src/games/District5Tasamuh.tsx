@@ -124,21 +124,21 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
       <main className="mx-auto mt-4 w-full max-w-4xl flex-1 px-3 sm:px-6">
         <div className="card-surface p-4 sm:p-6">
           {/* Live SVG River & Bridge built plank by plank */}
-          <div className="rounded-2xl border border-[#43AA8B]/40 bg-[#0B1030]/75 p-3">
+          <div className="rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] p-3">
             <div className="flex items-center justify-between px-2 text-sm font-cairo font-bold">
-              <span className="text-[#43AA8B]">ضفة ريم</span>
-              <span className="text-[#FFC857]">ألواح الجسر: {planks}/6</span>
-              <span className="text-[#43AA8B]">ضفة سارة</span>
+              <span className="text-[#059669]">ضفة ريم</span>
+              <span className="text-[#C87D00]">ألواح الجسر: {planks}/6</span>
+              <span className="text-[#059669]">ضفة سارة</span>
             </div>
             <svg viewBox="0 0 420 96" className="mt-2 h-24 w-full" aria-label="جسر التسامح">
               {/* River */}
-              <rect x="75" y="48" width="270" height="48" fill="#184E68" rx="4" />
-              <path d="M95 72 Q145 64 195 72 T295 72" fill="none" stroke="#4EA8DE" strokeWidth="2" />
+              <rect x="75" y="48" width="270" height="48" fill="#38BDF8" rx="4" />
+              <path d="M95 72 Q145 64 195 72 T295 72" fill="none" stroke="#E0F2FE" strokeWidth="2.5" />
               {/* Two banks */}
-              <path d="M0 36 L85 36 L98 96 L0 96 Z" fill="#2D6B59" />
-              <path d="M420 36 L335 36 L322 96 L420 96 Z" fill="#2D6B59" />
+              <path d="M0 36 L85 36 L98 96 L0 96 Z" fill="#34D399" />
+              <path d="M420 36 L335 36 L322 96 L420 96 Z" fill="#34D399" />
               {/* Rope guide */}
-              <line x1="82" y1="42" x2="338" y2="42" stroke="#FFC857" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.5" />
+              <line x1="82" y1="42" x2="338" y2="42" stroke="#D97706" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.65" />
               {/* 6 Planks */}
               {Array.from({ length: 6 }).map((_, idx) => {
                 const built = idx < planks;
@@ -151,10 +151,10 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
                     width="36"
                     height="12"
                     rx="3"
-                    fill={built ? '#E0A526' : '#1B2150'}
-                    stroke={built ? '#FFC857' : '#2E3670'}
+                    fill={built ? '#F59E0B' : '#FFFFFF'}
+                    stroke={built ? '#B45309' : '#94A3B8'}
                     strokeWidth="1.5"
-                    opacity={built ? 1 : 0.35}
+                    opacity={built ? 1 : 0.65}
                   />
                 );
               })}
@@ -163,7 +163,7 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
 
           {phase === 'story' ? (
             <div className="mt-5 space-y-4">
-              <h1 className="font-cairo text-xl font-bold text-[#FFC857]">
+              <h1 className="font-cairo text-xl font-bold text-[#C87D00]">
                 اكتشفي القصة من وجهتي نظر
               </h1>
               <div className="flex gap-2">
@@ -172,8 +172,8 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
                   onClick={() => setPerspective('reem')}
                   className={`flex-1 rounded-xl py-2.5 font-cairo text-sm font-bold transition ${
                     perspective === 'reem'
-                      ? 'bg-[#43AA8B] text-[#0B1030]'
-                      : 'border border-[#2E3670] bg-[#0B1030]/60 text-[#FFF8EC]'
+                      ? 'bg-[#059669] text-white shadow-xs'
+                      : 'border border-[#CBE6DF] bg-[#F1FAF7] text-[#15294B]'
                   }`}
                 >
                   وجهة نظر ريم
@@ -183,15 +183,15 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
                   onClick={() => setPerspective('sara')}
                   className={`flex-1 rounded-xl py-2.5 font-cairo text-sm font-bold transition ${
                     perspective === 'sara'
-                      ? 'bg-[#43AA8B] text-[#0B1030]'
-                      : 'border border-[#2E3670] bg-[#0B1030]/60 text-[#FFF8EC]'
+                      ? 'bg-[#059669] text-white shadow-xs'
+                      : 'border border-[#CBE6DF] bg-[#F1FAF7] text-[#15294B]'
                   }`}
                 >
                   وجهة نظر سارة
                 </button>
               </div>
 
-              <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/70 p-5 text-[18px] leading-relaxed text-[#FFF8EC]">
+              <div className="rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-5 text-[18px] leading-relaxed text-[#15294B]">
                 {perspective === 'reem'
                   ? 'ريم: «مرّت سارة بجانبي في الفسحة ولم تسلّم عليّ! ظننت أنها غاضبة أو تتجاهلني، فقررت ألا أكلمها.»'
                   : 'سارة: «كنت أحمل كتبًا ثقيلة للمعمل وأسرع قبل الحصة، ولم أنتبه لريم أصلًا! ثم تفاجأت أنها لم تعد تكلمني.»'}
@@ -214,27 +214,27 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
           ) : (
             currentQ && (
               <div className="mt-5 space-y-5">
-                <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/65 p-5 text-center">
-                  <p className="font-cairo text-sm font-bold text-[#43AA8B]">
+                <div className="rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-5 text-center">
+                  <p className="font-cairo text-sm font-bold text-[#059669]">
                     موقف ({qIndex + 1}/{questions.length})
                   </p>
-                  <h2 className="mt-2 font-cairo text-2xl font-bold text-[#FFF8EC]">
+                  <h2 className="mt-2 font-cairo text-2xl font-bold text-[#15294B]">
                     {currentQ.situation}
                   </h2>
                 </div>
 
                 {/* "اهدئي" breathing mini-game on provocation */}
                 {(calmStep === 1 || calmStep === 2) ? (
-                  <div className="animate-screen rounded-2xl border-2 border-[#43AA8B] bg-[#43AA8B]/15 p-5 text-center">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#43AA8B]/25 text-[#43AA8B]">
+                  <div className="animate-screen rounded-2xl border-2 border-[#10B981] bg-[#ECFDF5] p-5 text-center">
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#059669] shadow-xs">
                       <Wind className="h-8 w-8" />
                     </div>
-                    <h3 className="mt-3 font-cairo text-xl font-bold text-[#FFC857]">
+                    <h3 className="mt-3 font-cairo text-xl font-bold text-[#065F46]">
                       تمرين «اهدئي» قبل الرد
                     </h3>
                     {calmStep === 1 ? (
                       <>
-                        <p className="mt-2 text-base text-[#FFF8EC]">
+                        <p className="mt-2 text-base text-[#15294B]">
                           الخطوة 1: استعيذي بالله من الشيطان الرجيم عند الغضب.
                         </p>
                         <button
@@ -250,7 +250,7 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
                       </>
                     ) : (
                       <>
-                        <p className="mt-2 text-base text-[#FFF8EC]">
+                        <p className="mt-2 text-base text-[#15294B]">
                           الخطوة 2: غيّري جلستكِ وخذِي نفسًا عميقًا بهدوء...
                         </p>
                         <button
@@ -294,17 +294,17 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
         </div>
 
         {/* Noor corner */}
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#2E3670] bg-[#1B2150]/85 p-3">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#CBE6DF] bg-white p-3 shadow-sm">
           <NoorSvg mood="encourage" className="h-16 w-14 shrink-0" />
-          <p className="flex-1 text-sm sm:text-base text-[#FFF8EC]/90">
-            <span className="font-cairo font-bold text-[#FFC857]">نور: </span>
+          <p className="flex-1 text-sm sm:text-base text-[#15294B]">
+            <span className="font-cairo font-bold text-[#C87D00]">نور: </span>
             {phase === 'bridge' && currentQ ? hintText : hintText}
           </p>
           {phase === 'bridge' && currentQ && (
             <button
               type="button"
               onClick={() => setHintText(currentQ.hint)}
-              className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#FFC857]/50 px-3 font-cairo text-xs font-bold text-[#FFC857]"
+              className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#F59E0B] bg-[#FFF9ED] px-3 font-cairo text-xs font-bold text-[#B45309] hover:bg-[#FEF3C7]"
             >
               <HelpCircle className="h-4 w-4" />
               <span>تلميح</span>
@@ -314,9 +314,9 @@ export const District5Tasamuh: React.FC<DistrictGameProps> = ({
       </main>
 
       {pausedModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1030]/85 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#15294B]/50 backdrop-blur-xs p-4">
           <div className="card-surface w-full max-w-sm p-6 text-center">
-            <h2 className="font-cairo text-2xl font-bold text-[#FFC857]">استراحة مؤقتة</h2>
+            <h2 className="font-cairo text-2xl font-bold text-[#C87D00]">استراحة مؤقتة</h2>
             <div className="mt-6 flex flex-col gap-3">
               <button type="button" onClick={() => setPausedModal(false)} className="btn-game btn-primary w-full">
                 متابعة اللعب

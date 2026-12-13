@@ -281,10 +281,10 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
       <main className="mx-auto mt-4 w-full max-w-4xl flex-1 px-3 sm:px-6">
         <div className="card-surface p-4 sm:p-6">
           {/* Progress header */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E3670] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CBE6DF] pb-3">
             <div className="flex items-center gap-2">
-              <Search className="h-5 w-5 text-[#E0A526]" />
-              <h1 className="font-cairo text-xl font-bold text-[#FFC857]">
+              <Search className="h-5 w-5 text-[#C87D00]" />
+              <h1 className="font-cairo text-xl font-bold text-[#C87D00]">
                 {phase === 'investigate'
                   ? 'المرحلة 1: التحقيق في ساحة المفقودات'
                   : phase === 'questions'
@@ -292,7 +292,7 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
                   : 'القضية الأخيرة: صندوق التبرعات'}
               </h1>
             </div>
-            <span className="font-cairo text-sm font-bold text-[#2EC4B6]">
+            <span className="font-cairo text-sm font-bold text-[#0F766E]">
               التتابع: {streak}
             </span>
           </div>
@@ -300,8 +300,8 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
           {phase === 'investigate' && (
             <div className="mt-4 space-y-5">
               {/* Alert banner */}
-              <div className="flex items-center gap-2.5 rounded-xl border border-[#E0A526]/40 bg-[#E0A526]/10 px-4 py-2.5 text-sm text-[#FFF8EC]">
-                <ShieldAlert className="h-5 w-5 shrink-0 text-[#FFC857]" />
+              <div className="flex items-center gap-2.5 rounded-xl border border-[#FDE68A] bg-[#FFF9ED] px-4 py-2.5 text-sm font-medium text-[#92400E]">
+                <ShieldAlert className="h-5 w-5 shrink-0 text-[#C87D00]" />
                 <span>تذكير مهم: افحصي الدليل جيدًا، ولا تتهمي أحدًا دون دليل!</span>
               </div>
 
@@ -325,17 +325,17 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
                       onClick={() => handleInspect(item)}
                       className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-4 text-center transition ${
                         matched
-                          ? 'border-[#5CD68D]/50 bg-[#5CD68D]/10 opacity-50'
+                          ? 'border-[#10B981]/50 bg-[#ECFDF5] opacity-60'
                           : active
-                          ? 'border-[#FFC857] bg-[#FFC857]/15 scale-[1.02]'
-                          : 'border-[#2E3670] bg-[#0B1030]/60 hover:border-[#2EC4B6]'
+                          ? 'border-[#C87D00] bg-[#FFF9ED] scale-[1.02] shadow-sm'
+                          : 'border-[#CBE6DF] bg-[#F1FAF7] hover:border-[#169C8D]'
                       }`}
                     >
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1B2150] text-[#FFC857]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#C87D00] shadow-xs">
                         <Eye className="h-6 w-6" />
                       </span>
-                      <span className="font-cairo text-base font-bold">{item.label}</span>
-                      <span className="text-xs text-[#2EC4B6]">
+                      <span className="font-cairo text-base font-bold text-[#15294B]">{item.label}</span>
+                      <span className="text-xs font-medium text-[#0F766E]">
                         {matched ? 'أُعيدت لصاحبتها' : inspected ? 'مفحوصة — اسحبي أو اختاري صاحبتها' : 'اضغطي للفحص'}
                       </span>
                     </button>
@@ -345,21 +345,21 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
 
               {/* Evidence magnifying card */}
               {selectedItem && !matchedIds.includes(selectedItem.id) && (
-                <div className="animate-screen rounded-2xl border border-[#2EC4B6]/50 bg-[#0B1030]/80 p-4">
-                  <p className="font-cairo text-sm font-bold text-[#FFC857]">
+                <div className="animate-screen rounded-2xl border border-[#169C8D]/50 bg-[#EAF8F5] p-4">
+                  <p className="font-cairo text-sm font-bold text-[#0F766E]">
                     أدلة {selectedItem.label}:
                   </p>
-                  <ul className="mt-2 space-y-1 text-base text-[#FFF8EC]/90">
+                  <ul className="mt-2 space-y-1 text-base text-[#15294B]">
                     <li>• {selectedItem.colorHint}</li>
                     <li>• {selectedItem.nameClue}</li>
-                    <li className="text-sm text-[#FFC857]/90">• {selectedItem.deceptiveClue}</li>
+                    <li className="text-sm font-medium text-[#B45309]">• {selectedItem.deceptiveClue}</li>
                   </ul>
                 </div>
               )}
 
               {/* Owners drop targets (also click targets!) */}
               <div>
-                <p className="font-cairo text-sm font-bold text-[#FFF8EC]/85 mb-2">
+                <p className="font-cairo text-sm font-bold text-[#4A6282] mb-2">
                   اسحبي الغرض إلى صاحبته أو اضغطي على اسمها بعد تحديده:
                 </p>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -379,8 +379,8 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
                         onClick={() => handleAssignToOwner(owner)}
                         className={`min-h-[72px] rounded-2xl border-2 border-dashed p-3 font-cairo text-lg font-bold transition ${
                           returned
-                            ? 'border-[#5CD68D] bg-[#5CD68D]/15 text-[#5CD68D]'
-                            : 'border-[#2E3670] bg-[#0B1030]/55 text-[#FFF8EC] hover:border-[#FFC857]'
+                            ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+                            : 'border-[#CBE6DF] bg-[#F9FDFC] text-[#15294B] hover:border-[#C87D00] hover:bg-[#FFF9ED]'
                         }`}
                       >
                         <p>{owner}</p>
@@ -395,9 +395,9 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
 
           {phase === 'questions' && currentQuestion && (
             <div className="mt-5 space-y-5">
-              <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/65 p-5 text-center">
-                <p className="text-sm font-cairo text-[#2EC4B6]">موقف من السوق أو المدرسة:</p>
-                <h2 className="mt-2 font-cairo text-2xl font-extrabold text-[#FFF8EC]">
+              <div className="rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-5 text-center">
+                <p className="text-sm font-cairo font-bold text-[#0F766E]">موقف من السوق أو المدرسة:</p>
+                <h2 className="mt-2 font-cairo text-2xl font-extrabold text-[#15294B]">
                   {currentQuestion.situation}
                 </h2>
               </div>
@@ -420,9 +420,9 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
 
           {phase === 'final-case' && (
             <div className="mt-5 space-y-5">
-              <div className="rounded-2xl border-2 border-[#E0A526] bg-[#0B1030]/75 p-5 text-center">
-                <p className="font-cairo text-sm font-bold text-[#FFC857]">القضية الأخيرة</p>
-                <h2 className="mt-2 font-cairo text-xl sm:text-2xl font-bold text-[#FFF8EC]">
+              <div className="rounded-2xl border-2 border-[#F59E0B] bg-[#FFF9ED] p-5 text-center">
+                <p className="font-cairo text-sm font-bold text-[#C87D00]">القضية الأخيرة</p>
+                <h2 className="mt-2 font-cairo text-xl sm:text-2xl font-bold text-[#15294B]">
                   اختفى صندوق التبرعات من ركن المصلى، وسمعتِ همسًا يشير إلى طالبة كانت تقف بجواره. ماذا تفعلين؟
                 </h2>
               </div>
@@ -452,17 +452,17 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
         </div>
 
         {/* Noor corner helper */}
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#2E3670] bg-[#1B2150]/85 p-3">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#CBE6DF] bg-white p-3 shadow-sm">
           <NoorSvg mood={feedback.visible && !feedback.isCorrect ? 'hint' : 'encourage'} className="h-16 w-14 shrink-0" />
-          <div className="flex-1 text-sm sm:text-base text-[#FFF8EC]/90">
-            <span className="font-cairo font-bold text-[#FFC857]">نور: </span>
+          <div className="flex-1 text-sm sm:text-base text-[#15294B]">
+            <span className="font-cairo font-bold text-[#C87D00]">نور: </span>
             {phase === 'questions' && currentQuestion ? hintText : hintText}
           </div>
           {phase === 'questions' && currentQuestion && (
             <button
               type="button"
               onClick={() => setHintText(currentQuestion.hint)}
-              className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#FFC857]/50 px-3 font-cairo text-xs font-bold text-[#FFC857] hover:bg-[#FFC857]/10"
+              className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#F59E0B] bg-[#FFF9ED] px-3 font-cairo text-xs font-bold text-[#B45309] hover:bg-[#FEF3C7]"
             >
               <HelpCircle className="h-4 w-4" />
               <span>تلميح</span>
@@ -472,10 +472,10 @@ export const District1Amanah: React.FC<DistrictGameProps> = ({
       </main>
 
       {pausedModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1030]/85 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#15294B]/50 backdrop-blur-xs p-4">
           <div className="card-surface w-full max-w-sm p-6 text-center">
-            <h2 className="font-cairo text-2xl font-bold text-[#FFC857]">استراحة مؤقتة</h2>
-            <p className="mt-2 text-base text-[#FFF8EC]/80">يمكنك المتابعة متى شئتِ.</p>
+            <h2 className="font-cairo text-2xl font-bold text-[#C87D00]">استراحة مؤقتة</h2>
+            <p className="mt-2 text-base text-[#4A6282]">يمكنك المتابعة متى شئتِ.</p>
             <div className="mt-6 flex flex-col gap-3">
               <button
                 type="button"

@@ -186,28 +186,28 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
         <div className="card-surface p-4 sm:p-6">
           <div className="grid gap-6 md:grid-cols-[190px_1fr] md:items-start">
             {/* Live Glass Tower SVG */}
-            <div className="flex flex-col items-center rounded-2xl border border-[#4EA8DE]/40 bg-[#0B1030]/75 p-4">
-              <p className="font-cairo text-sm font-bold text-[#4EA8DE]">برج الصدق الزجاجي</p>
+            <div className="flex flex-col items-center rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4">
+              <p className="font-cairo text-sm font-bold text-[#0284C7]">برج الصدق الزجاجي</p>
               <svg viewBox="0 0 140 240" className="mt-2 h-52 w-32" aria-label="برج الصدق">
-                <rect x="20" y="216" width="100" height="14" rx="4" fill="#2E3670" />
+                <rect x="20" y="216" width="100" height="14" rx="4" fill="#94A3B8" />
                 {Array.from({ length: 7 }).map((_, idx) => {
                   const floorNum = idx + 1;
                   const built = floorNum <= towerFloors;
                   const y = 192 - idx * 26;
                   return (
-                    <g key={floorNum} opacity={built ? 1 : 0.18}>
+                    <g key={floorNum} opacity={built ? 1 : 0.3}>
                       <rect
                         x="34"
                         y={y}
                         width="72"
                         height="22"
                         rx="4"
-                        fill={built ? '#4EA8DE' : '#1B2150'}
-                        stroke={built ? '#FFF8EC' : '#2E3670'}
+                        fill={built ? '#38BDF8' : '#E2E8F0'}
+                        stroke={built ? '#0284C7' : '#CBD5E1'}
                         strokeWidth="1.5"
                       />
-                      <rect x="44" y={y + 5} width="20" height="10" rx="2" fill="#FFF8EC" opacity="0.45" />
-                      <rect x="76" y={y + 5} width="20" height="10" rx="2" fill="#FFF8EC" opacity="0.45" />
+                      <rect x="44" y={y + 5} width="20" height="10" rx="2" fill="#FFFFFF" opacity="0.7" />
+                      <rect x="76" y={y + 5} width="20" height="10" rx="2" fill="#FFFFFF" opacity="0.7" />
                     </g>
                   );
                 })}
@@ -216,7 +216,7 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
                   <path
                     d="M52 190 L64 176 L58 164 L74 150"
                     fill="none"
-                    stroke="#FF6B6B"
+                    stroke="#E11D48"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
@@ -225,13 +225,13 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
                   <path
                     d="M88 180 L76 165 L86 148"
                     fill="none"
-                    stroke="#FF6B6B"
+                    stroke="#E11D48"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
                 )}
               </svg>
-              <p className="mt-1 font-cairo text-xs text-[#FFF8EC]/80">
+              <p className="mt-1 font-cairo text-xs font-bold text-[#4A6282]">
                 الطوابق: {towerFloors}/7 · التشققات: {cracks}
               </p>
             </div>
@@ -240,9 +240,9 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
             <div className="space-y-4">
               {step === 'ch1' && (
                 <>
-                  <p className="font-cairo text-sm font-bold text-[#2EC4B6]">الفصل الأول — قصة تفاعلية</p>
-                  <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/65 p-5">
-                    <p className="text-[18px] leading-relaxed text-[#FFF8EC]">
+                  <p className="font-cairo text-sm font-bold text-[#0F766E]">الفصل الأول — قصة تفاعلية</p>
+                  <div className="rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-5">
+                    <p className="text-[18px] leading-relaxed text-[#15294B]">
                       نسيتِ تسليم المشروع اليوم، وسألتك المعلمة أمام الفصل: «هل أحضرتِ المشروع؟»
                     </p>
                   </div>
@@ -277,9 +277,9 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
 
               {step === 'ch2' && (
                 <>
-                  <p className="font-cairo text-sm font-bold text-[#2EC4B6]">الفصل الثاني — أثر الاختيار</p>
-                  <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/65 p-5">
-                    <p className="text-[18px] leading-relaxed text-[#FFF8EC]">
+                  <p className="font-cairo text-sm font-bold text-[#0F766E]">الفصل الثاني — أثر الاختيار</p>
+                  <div className="rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-5">
+                    <p className="text-[18px] leading-relaxed text-[#15294B]">
                       {liedInCh1
                         ? 'في اليوم التالي، قالت لك المعلمة: «أريني رسالة خطأ الحاسب أو البريد المرسل لنساعدك في استرجاع الملف!»'
                         : 'في اليوم التالي، أحضرتِ المشروع وشجعتك المعلمة على صراحتك، ثم سألتك زميلة: كيف وجدتِ شجاعة الاعتراف؟'}
@@ -331,13 +331,13 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
 
               {step === 'rumor' && (
                 <>
-                  <p className="flex items-center gap-2 font-cairo text-sm font-bold text-[#FFC857]">
+                  <p className="flex items-center gap-2 font-cairo text-sm font-bold text-[#C87D00]">
                     <Newspaper className="h-4 w-4" />
                     <span>جولة: خبر أم إشاعة؟</span>
                   </p>
-                  <div className="rounded-2xl border-2 border-[#FFC857]/50 bg-[#0B1030]/75 p-5">
-                    <p className="text-xs text-[#FFC857]">رسالة متداولة بدون مصدر:</p>
-                    <p className="mt-2 text-xl font-bold text-[#FFF8EC]">
+                  <div className="rounded-2xl border-2 border-[#FDE68A] bg-[#FFF9ED] p-5">
+                    <p className="text-xs font-bold text-[#B45309]">رسالة متداولة بدون مصدر:</p>
+                    <p className="mt-2 text-xl font-bold text-[#15294B]">
                       «عاجل: تأجيل الاختبارات أسبوعًا كاملًا! انشريها للجميع بسرعة!»
                     </p>
                   </div>
@@ -372,11 +372,11 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
 
               {step === 'scenarios' && currentQ && (
                 <>
-                  <p className="font-cairo text-sm font-bold text-[#2EC4B6]">
+                  <p className="font-cairo text-sm font-bold text-[#0F766E]">
                     مواقف الصدق ({sIndex + 1}/{scenarios.length})
                   </p>
-                  <div className="rounded-2xl border border-[#2E3670] bg-[#0B1030]/65 p-5">
-                    <h2 className="font-cairo text-2xl font-bold text-[#FFF8EC]">
+                  <div className="rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-5">
+                    <h2 className="font-cairo text-2xl font-bold text-[#15294B]">
                       {currentQ.situation}
                     </h2>
                   </div>
@@ -407,17 +407,17 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
         </div>
 
         {/* Noor corner */}
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#2E3670] bg-[#1B2150]/85 p-3">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#CBE6DF] bg-white p-3 shadow-sm">
           <NoorSvg mood="encourage" className="h-16 w-14 shrink-0" />
-          <p className="flex-1 text-sm sm:text-base text-[#FFF8EC]/90">
-            <span className="font-cairo font-bold text-[#FFC857]">نور: </span>
+          <p className="flex-1 text-sm sm:text-base text-[#15294B]">
+            <span className="font-cairo font-bold text-[#C87D00]">نور: </span>
             {step === 'scenarios' && currentQ ? hintText : hintText}
           </p>
           {step === 'scenarios' && currentQ && (
             <button
               type="button"
               onClick={() => setHintText(currentQ.hint)}
-              className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#FFC857]/50 px-3 font-cairo text-xs font-bold text-[#FFC857]"
+              className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#F59E0B] bg-[#FFF9ED] px-3 font-cairo text-xs font-bold text-[#B45309] hover:bg-[#FEF3C7]"
             >
               <HelpCircle className="h-4 w-4" />
               <span>تلميح</span>
@@ -427,9 +427,9 @@ export const District2Sidq: React.FC<DistrictGameProps> = ({
       </main>
 
       {pausedModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1030]/85 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#15294B]/50 backdrop-blur-xs p-4">
           <div className="card-surface w-full max-w-sm p-6 text-center">
-            <h2 className="font-cairo text-2xl font-bold text-[#FFC857]">استراحة مؤقتة</h2>
+            <h2 className="font-cairo text-2xl font-bold text-[#C87D00]">استراحة مؤقتة</h2>
             <div className="mt-6 flex flex-col gap-3">
               <button type="button" onClick={() => setPausedModal(false)} className="btn-game btn-primary w-full">
                 متابعة اللعب
