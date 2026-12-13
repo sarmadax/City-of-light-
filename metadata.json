@@ -1,0 +1,8 @@
+{
+  "name": "مدينة النور",
+  "description": "لعبة ويب تعليمية تفاعلية للأخلاق الإسلامية لطالبات المتوسط والثانوي — المتوسطة 42 والثانوية 36.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
