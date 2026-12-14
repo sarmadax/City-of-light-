@@ -40,7 +40,7 @@ export const ClassChallengeModal: React.FC<ClassChallengeModalProps> = ({
   );
 
   const completedCount = DISTRICT_ORDER.filter((id) => progress.districts[id].completed).length;
-  const completionPct = Math.round((completedCount / 6) * 100);
+  const completionPct = Math.round((completedCount / DISTRICT_ORDER.length) * 100);
 
   const topMistakes = Object.values(progress.mistakeStats)
     .sort((a, b) => b.wrongCount - a.wrongCount)
@@ -217,7 +217,7 @@ export const ClassChallengeModal: React.FC<ClassChallengeModalProps> = ({
                   {completionPct}%
                 </p>
                 <p className="mt-1 text-xs text-[#4A6282]">
-                  {completedCount} من 6 أحياء مضيئة
+                  {completedCount} من {DISTRICT_ORDER.length} محطة مضيئة
                 </p>
               </div>
               <div className="rounded-2xl border border-[#FDE68A] bg-[#FFF9ED] p-4">

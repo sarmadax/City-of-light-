@@ -101,6 +101,16 @@ export const LightNotebookModal: React.FC<LightNotebookModalProps> = ({
             <option value="الاحترام">الاحترام</option>
             <option value="التسامح">التسامح</option>
             <option value="حسن الخلق">حسن الخلق</option>
+            <option value="بر الوالدين">بر الوالدين</option>
+            <option value="التعاون والإيثار">التعاون والإيثار</option>
+            <option value="حفظ الوقت والانضباط">حفظ الوقت والانضباط</option>
+            <option value="طلب العلم والتواضع">طلب العلم والتواضع</option>
+            <option value="الشكر والقناعة">الشكر والقناعة</option>
+            <option value="العدل والإنصاف">العدل والإنصاف</option>
+            <option value="الإخلاص ومراقبة الله">الإخلاص ومراقبة الله</option>
+            <option value="الإحسان وحسن الجوار">الإحسان وحسن الجوار</option>
+            <option value="الحياء والأمان الرقمي">الحياء والأمان الرقمي</option>
+            <option value="العزيمة والمثابرة">العزيمة والمثابرة</option>
           </select>
           <button type="submit" className="btn-game btn-primary px-5 text-sm flex items-center justify-center gap-1.5">
             <Plus className="h-4 w-4" />

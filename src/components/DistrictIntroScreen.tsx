@@ -40,7 +40,7 @@ export const DistrictIntroScreen: React.FC<DistrictIntroScreenProps> = ({
             </span>
             <div>
               <p className="font-cairo text-sm font-bold text-[#0F766E]">
-                الحي {district.id} · {district.gameTypeLabel}
+                {district.id <= 6 ? `الحي ${district.id}` : `المدينة ${district.id}`} · {district.gameTypeLabel}
               </p>
               <h1 className="font-cairo text-2xl sm:text-[32px] font-extrabold text-[#C87D00]">
                 {district.name}

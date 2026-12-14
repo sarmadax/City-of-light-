@@ -2,13 +2,32 @@ import type { DistrictId, DistrictResult, GameProgress } from '../types/game';
 
 const STORAGE_KEY = 'madinat_alnoor_progress_v1';
 
+const emptyResult = (): DistrictResult => ({
+  completed: false,
+  stars: 0,
+  bestAccuracy: 0,
+  gemsEarned: 0,
+  attempts: 0,
+  streakBadge: false,
+});
+
 const DEFAULT_DISTRICTS: Record<DistrictId, DistrictResult> = {
-  1: { completed: false, stars: 0, bestAccuracy: 0, gemsEarned: 0, attempts: 0, streakBadge: false },
-  2: { completed: false, stars: 0, bestAccuracy: 0, gemsEarned: 0, attempts: 0, streakBadge: false },
-  3: { completed: false, stars: 0, bestAccuracy: 0, gemsEarned: 0, attempts: 0, streakBadge: false },
-  4: { completed: false, stars: 0, bestAccuracy: 0, gemsEarned: 0, attempts: 0, streakBadge: false },
-  5: { completed: false, stars: 0, bestAccuracy: 0, gemsEarned: 0, attempts: 0, streakBadge: false },
-  6: { completed: false, stars: 0, bestAccuracy: 0, gemsEarned: 0, attempts: 0, streakBadge: false },
+  1: emptyResult(),
+  2: emptyResult(),
+  3: emptyResult(),
+  4: emptyResult(),
+  5: emptyResult(),
+  6: emptyResult(),
+  7: emptyResult(),
+  8: emptyResult(),
+  9: emptyResult(),
+  10: emptyResult(),
+  11: emptyResult(),
+  12: emptyResult(),
+  13: emptyResult(),
+  14: emptyResult(),
+  15: emptyResult(),
+  16: emptyResult(),
 };
 
 export function createDefaultProgress(): GameProgress {
@@ -16,6 +35,8 @@ export function createDefaultProgress(): GameProgress {
     profile: null,
     gems: 0,
     unlockedUpTo: 1,
+    unlockedNewCitiesUpTo: 7,
+    teacherUnlockAll: false,
     districts: structuredClone(DEFAULT_DISTRICTS),
     badges: [],
     notebook: [],
@@ -40,6 +61,8 @@ export function loadProgress(): GameProgress {
     return {
       ...fallback,
       ...parsed,
+      unlockedNewCitiesUpTo: parsed.unlockedNewCitiesUpTo ?? 7,
+      teacherUnlockAll: parsed.teacherUnlockAll ?? false,
       districts: {
         ...structuredClone(DEFAULT_DISTRICTS),
         ...(parsed.districts ?? {}),

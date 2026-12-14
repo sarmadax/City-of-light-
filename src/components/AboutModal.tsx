@@ -39,7 +39,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ onClose }) => {
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#2D4568]">
             لعبة مغامرات تعليمية تفاعلية لطالبات المرحلتين المتوسطة والثانوية، تهدف إلى ترسيخ القيم
-            الإسلامية والأخلاق الحسنة عبر ستة أحياء لكل حيّ أسلوب لعب مختلف وأثر يُرى في إضاءة المدينة.
+            الإسلامية والأخلاق الحسنة عبر ستة عشر حيًّا ومدينةً، لكل محطة أسلوب لعب مختلف وأثر يُرى في إضاءة المدينة.
           </p>
 
           <div className="mt-6 w-full space-y-3 rounded-2xl border border-[#CBE6DF] bg-[#F1FAF7] p-4 text-right text-base text-[#15294B]">

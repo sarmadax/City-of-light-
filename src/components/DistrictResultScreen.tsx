@@ -100,7 +100,11 @@ export const DistrictResultScreen: React.FC<DistrictResultScreenProps> = ({
             onClick={onNext}
             className="btn-game btn-primary px-8 text-lg"
           >
-            {hasNextDistrict ? 'الحي التالي' : 'التتويج وشهادة السفيرة'}
+            {hasNextDistrict
+              ? district.id < 6
+                ? 'الحي التالي'
+                : 'المدينة التالية'
+              : 'التتويج وشهادة السفيرة'}
           </button>
           <button
             type="button"

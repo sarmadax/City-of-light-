@@ -1,16 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Award,
   BookMarked,
   Gem,
   Lock,
   Star,
+  Unlock,
   UserCog,
   Users,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { CREDITS, DISTRICTS, DISTRICT_ORDER } from '../data/texts';
+import {
+  CLASSIC_DISTRICT_ORDER,
+  CREDITS,
+  DISTRICTS,
+  DISTRICT_ORDER,
+  NEW_CITY_ORDER,
+} from '../data/texts';
 import type { DistrictId, GameProgress } from '../types/game';
 import { HeroineSvg, ShadowSvg } from './Characters';
 import { DistrictIcon, DistrictSceneSvg } from './DistrictArt';
@@ -23,6 +30,7 @@ interface MapScreenProps {
   onOpenClassChallenge: () => void;
   onOpenFinale: () => void;
   onSelectTeam: (idx: number) => void;
+  onToggleTeacherUnlockAll: () => void;
   onToggleMute: () => void;
   onGoStart: () => void;
 }
@@ -35,16 +43,29 @@ export const MapScreen: React.FC<MapScreenProps> = ({
   onOpenClassChallenge,
   onOpenFinale,
   onSelectTeam,
+  onToggleTeacherUnlockAll,
   onToggleMute,
   onGoStart,
 }) => {
+  const [filter, setFilter] = useState<'all' | 'classic' | 'new'>('all');
+
   const completedCount = DISTRICT_ORDER.filter((id) => progress.districts[id].completed).length;
-  const allCompleted = completedCount === 6;
-  const shadowStrength = Math.max(0.25, 1.05 - completedCount * 0.14);
+  const classicCompleted = CLASSIC_DISTRICT_ORDER.filter((id) => progress.districts[id].completed).length;
+  const newCitiesCompleted = NEW_CITY_ORDER.filter((id) => progress.districts[id].completed).length;
+  const allCompleted = completedCount === DISTRICT_ORDER.length;
+  const finaleUnlocked = completedCount >= 6;
+  const shadowStrength = Math.max(0.2, 1.05 - (completedCount / DISTRICT_ORDER.length) * 0.85);
   const currentTeam =
     progress.classChallenge.active && progress.classChallenge.teams.length > 0
       ? progress.classChallenge.teams[progress.classChallenge.currentTeamIndex]
       : null;
+
+  const visibleOrder =
+    filter === 'classic'
+      ? CLASSIC_DISTRICT_ORDER
+      : filter === 'new'
+      ? NEW_CITY_ORDER
+      : DISTRICT_ORDER;
 
   return (
     <div className="animate-screen mx-auto flex min-h-screen max-w-5xl flex-col px-3 py-4 sm:px-6 sm:py-6">
@@ -162,60 +183,105 @@ export const MapScreen: React.FC<MapScreenProps> = ({
             </h1>
             <p className="mt-1 text-sm sm:text-base text-[#2D4568]">
               {allCompleted
-                ? 'أضاءت الأحياء الستة! يمكنك الآن استلام شهادة «سفيرة الأخلاق».'
-                : `أضأتِ ${completedCount} من 6 أحياء. افتحي الأحياء بالترتيب ليصغر الظل!`}
+                ? 'أضاءت جميع المدن والأحياء الستة عشر! أنتِ سفيرة الأخلاق بحق.'
+                : finaleUnlocked
+                ? `أضأتِ ${completedCount} من ${DISTRICT_ORDER.length} محطة — يمكنكِ استلام شهادة السفيرة أو مواصلة إضاءة بقية المدن!`
+                : `أضأتِ ${completedCount} من ${DISTRICT_ORDER.length} محطة. افتحي الأحياء والمدن الجديدة ليصغر الظل!`}
             </p>
             {progress.badges.length > 0 && (
               <p className="mt-1 text-xs font-bold text-[#0F766E]">
-                الأوسمة: {progress.badges.join(' · ')}
+                الأوسمة ({progress.badges.length}): {progress.badges.slice(0, 6).join(' · ')}
+                {progress.badges.length > 6 ? ' ...' : ''}
               </p>
             )}
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          {allCompleted ? (
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {finaleUnlocked && (
             <button
               type="button"
               onClick={onOpenFinale}
-              className="btn-game btn-primary flex items-center gap-2 px-6 text-base gold-glow"
+              className="btn-game btn-primary flex items-center gap-2 px-5 text-sm sm:text-base gold-glow"
             >
               <Award className="h-5 w-5" />
               <span>شهادة سفيرة الأخلاق</span>
             </button>
-          ) : (
+          )}
+          {!allCompleted && (
             <div className="flex flex-col items-center rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2">
-              <ShadowSvg strength={shadowStrength} className="h-16 w-16" />
+              <ShadowSvg strength={shadowStrength} className="h-14 w-14" />
               <span className="font-cairo text-xs font-bold text-[#5B3788]">قوة الظل تتراجع</span>
             </div>
           )}
         </div>
       </section>
 
-      {/* Winding Path connecting 6 Districts */}
-      <section className="relative mt-5 flex-1">
-        {/* Subtle winding SVG connector visible on lg+ 3-column grid */}
-        <svg
-          viewBox="0 0 800 420"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block opacity-45"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M 140 90 C 300 90, 500 90, 660 90 C 740 90, 740 240, 660 240 C 500 240, 300 240, 140 240 C 60 240, 60 360, 140 360"
-            fill="none"
-            stroke="#E09600"
-            strokeWidth="4"
-            strokeDasharray="10 10"
-            strokeLinecap="round"
-          />
-        </svg>
+      {/* Filter Tabs + Teacher Quick Unlock */}
+      <section className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#CBE6DF] bg-white p-1.5 shadow-xs">
+          <button
+            type="button"
+            onClick={() => setFilter('all')}
+            className={`rounded-xl px-3.5 py-2 font-cairo text-xs sm:text-sm font-bold transition ${
+              filter === 'all' ? 'bg-[#169C8D] text-white' : 'text-[#4A6282] hover:text-[#15294B]'
+            }`}
+          >
+            الكل ({completedCount}/16)
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilter('classic')}
+            className={`rounded-xl px-3.5 py-2 font-cairo text-xs sm:text-sm font-bold transition ${
+              filter === 'classic' ? 'bg-[#169C8D] text-white' : 'text-[#4A6282] hover:text-[#15294B]'
+            }`}
+          >
+            الأحياء الأساسية ({classicCompleted}/6)
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilter('new')}
+            className={`rounded-xl px-3.5 py-2 font-cairo text-xs sm:text-sm font-bold transition ${
+              filter === 'new' ? 'bg-[#C87D00] text-white' : 'text-[#4A6282] hover:text-[#15294B]'
+            }`}
+          >
+            المدن الجديدة ({newCitiesCompleted}/10)
+          </button>
+        </div>
 
+        <button
+          type="button"
+          onClick={onToggleTeacherUnlockAll}
+          className={`flex items-center gap-2 rounded-2xl border px-3.5 py-2 font-cairo text-xs sm:text-sm font-bold transition ${
+            progress.teacherUnlockAll
+              ? 'border-[#F59E0B] bg-[#FFFBEB] text-[#B45309]'
+              : 'border-[#CBE6DF] bg-white text-[#4A6282] hover:border-[#169C8D] hover:text-[#15294B]'
+          }`}
+        >
+          {progress.teacherUnlockAll ? (
+            <>
+              <Unlock className="h-4 w-4 text-[#D97706]" />
+              <span>وضع المعلمة: جميع المحطات مفتوحة</span>
+            </>
+          ) : (
+            <>
+              <Lock className="h-4 w-4 text-[#64748B]" />
+              <span>فتح كل المحطات للعرض الصفي</span>
+            </>
+          )}
+        </button>
+      </section>
+
+      {/* Grid of Districts & Cities */}
+      <section className="relative mt-4 flex-1">
         <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DISTRICT_ORDER.map((id) => {
+          {visibleOrder.map((id) => {
             const meta = DISTRICTS[id];
             const state = progress.districts[id];
-            const unlocked = id <= progress.unlockedUpTo || state.completed;
+            const unlocked =
+              progress.teacherUnlockAll ||
+              state.completed ||
+              (id <= 6 ? id <= progress.unlockedUpTo : id <= progress.unlockedNewCitiesUpTo);
 
             return (
               <button
@@ -247,7 +313,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                     </span>
                     <div>
                       <p className="font-cairo text-xs font-medium text-[#4A6282]">
-                        الحي {id} · {meta.gameTypeLabel}
+                        {id <= 6 ? `الحي ${id}` : `المدينة ${id}`} · {meta.gameTypeLabel}
                       </p>
                       <h2 className="font-cairo text-lg font-bold text-[#15294B] group-hover:text-[#0F766E]">
                         {meta.name}

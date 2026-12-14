@@ -2,7 +2,7 @@ import React from 'react';
 
 interface GeometricBgProps {
   daylight?: boolean;
-  litCount?: number; // 0..6
+  litCount?: number; // 0..16
 }
 
 const LIGHT_ORBS = [
@@ -14,7 +14,7 @@ const LIGHT_ORBS = [
 ];
 
 export const GeometricBg: React.FC<GeometricBgProps> = ({ daylight = false, litCount = 0 }) => {
-  const warmth = Math.min(1, litCount / 6);
+  const warmth = Math.min(1, litCount / 16);
 
   return (
     <div

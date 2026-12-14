@@ -60,7 +60,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
         <Logo size="lg" showText />
 
         <p className="mt-3 max-w-lg text-[18px] leading-relaxed text-[#2D4568]">
-          مغامرة تفاعلية تعيد النور إلى ستة أحياءٍ بالصدق والأمانة والكلمة الطيبة والاحترام والتسامح وحسن الخلق.
+          مغامرة تفاعلية تعيد النور إلى ستة عشر حيًّا ومدينةً بالصدق والأمانة والبر والتعاون والعلم والعدل وحسن الخلق.
         </p>
 
         {/* Bright Uplifting City Skyline SVG */}
@@ -80,28 +80,28 @@ export const StartScreen: React.FC<StartScreenProps> = ({
             {/* City buildings, brightening as progress grows */}
             <g>
               <rect x="24" y="66" width="58" height="84" rx="4" fill={completedCount >= 1 ? '#FDE68A' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
-              <rect x="92" y="42" width="66" height="108" rx="4" fill={completedCount >= 2 ? '#BAE6FD' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
-              <rect x="168" y="60" width="76" height="90" rx="4" fill={completedCount >= 3 ? '#DDD6FE' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="92" y="42" width="66" height="108" rx="4" fill={completedCount >= 3 ? '#BAE6FD' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="168" y="60" width="76" height="90" rx="4" fill={completedCount >= 6 ? '#DDD6FE' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
               {/* Central dome palace silhouette */}
-              <path d="M262 66 C262 34, 318 34, 318 66 Z" fill={completedCount >= 6 ? '#FFC857' : '#94A3B8'} />
-              <rect x="252" y="66" width="76" height="84" rx="4" fill={completedCount >= 6 ? '#FEF3C7' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
-              <rect x="338" y="50" width="68" height="100" rx="4" fill={completedCount >= 4 ? '#FBCFE8' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
-              <rect x="416" y="70" width="58" height="80" rx="4" fill={completedCount >= 5 ? '#A7F3D0' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
-              <rect x="482" y="56" width="54" height="94" rx="4" fill={completedCount >= 5 ? '#99F6E4' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
+              <path d="M262 66 C262 34, 318 34, 318 66 Z" fill={completedCount >= 16 ? '#FFC857' : '#94A3B8'} />
+              <rect x="252" y="66" width="76" height="84" rx="4" fill={completedCount >= 16 ? '#FEF3C7' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="338" y="50" width="68" height="100" rx="4" fill={completedCount >= 9 ? '#FBCFE8' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="416" y="70" width="58" height="80" rx="4" fill={completedCount >= 12 ? '#A7F3D0' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="482" y="56" width="54" height="94" rx="4" fill={completedCount >= 14 ? '#99F6E4' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.5" />
             </g>
             {/* Windows: lit proportional to completedCount */}
             {[
               { x: 40, y: 82, lit: completedCount >= 1 },
-              { x: 56, y: 82, lit: completedCount >= 1 },
-              { x: 110, y: 58, lit: completedCount >= 2 },
-              { x: 130, y: 58, lit: completedCount >= 2 },
-              { x: 192, y: 78, lit: completedCount >= 3 },
-              { x: 214, y: 78, lit: completedCount >= 3 },
-              { x: 280, y: 84, lit: completedCount >= 6 },
-              { x: 300, y: 84, lit: completedCount >= 6 },
-              { x: 360, y: 72, lit: completedCount >= 4 },
-              { x: 438, y: 88, lit: completedCount >= 5 },
-              { x: 500, y: 76, lit: completedCount >= 5 },
+              { x: 56, y: 82, lit: completedCount >= 2 },
+              { x: 110, y: 58, lit: completedCount >= 3 },
+              { x: 130, y: 58, lit: completedCount >= 4 },
+              { x: 192, y: 78, lit: completedCount >= 6 },
+              { x: 214, y: 78, lit: completedCount >= 7 },
+              { x: 280, y: 84, lit: completedCount >= 15 },
+              { x: 300, y: 84, lit: completedCount >= 16 },
+              { x: 360, y: 72, lit: completedCount >= 9 },
+              { x: 438, y: 88, lit: completedCount >= 12 },
+              { x: 500, y: 76, lit: completedCount >= 14 },
             ].map((w, i) => (
               <rect
                 key={i}

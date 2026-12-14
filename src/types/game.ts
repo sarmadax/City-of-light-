@@ -1,6 +1,22 @@
 export type StageType = 'middle' | 'high';
 
-export type DistrictId = 1 | 2 | 3 | 4 | 5 | 6;
+export type DistrictId =
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 9
+  | 10
+  | 11
+  | 12
+  | 13
+  | 14
+  | 15
+  | 16;
 
 export type ScreenName =
   | 'start'
@@ -76,6 +92,8 @@ export interface GameProgress {
   profile: PlayerProfile | null;
   gems: number;
   unlockedUpTo: DistrictId;
+  unlockedNewCitiesUpTo: DistrictId;
+  teacherUnlockAll: boolean;
   districts: Record<DistrictId, DistrictResult>;
   badges: string[];
   notebook: NotebookEntry[];

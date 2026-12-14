@@ -19,6 +19,16 @@ import { District3Kalimat } from './games/District3Kalimat';
 import { District4Ihtiram } from './games/District4Ihtiram';
 import { District5Tasamuh } from './games/District5Tasamuh';
 import { District6Khuluq } from './games/District6Khuluq';
+import { District7Birr } from './games/District7Birr';
+import { District8Taawun } from './games/District8Taawun';
+import { District9Waqt } from './games/District9Waqt';
+import { District10Ilm } from './games/District10Ilm';
+import { District11Shukr } from './games/District11Shukr';
+import { District12Adl } from './games/District12Adl';
+import { District13Ikhlas } from './games/District13Ikhlas';
+import { District14Ihsan } from './games/District14Ihsan';
+import { District15Haya } from './games/District15Haya';
+import { District16Azm } from './games/District16Azm';
 import type {
   ClassTeam,
   DistrictId,
@@ -163,10 +173,14 @@ export default function App() {
 
       setProgress((prev) => {
         const old = prev.districts[activeDistrictId];
-        const nextUnlocked =
+        const nextUnlockedClassic =
           activeDistrictId < 6
             ? (Math.max(prev.unlockedUpTo, activeDistrictId + 1) as DistrictId)
-            : 6;
+            : prev.unlockedUpTo;
+        const nextUnlockedNew =
+          activeDistrictId >= 7 && activeDistrictId < 16
+            ? (Math.max(prev.unlockedNewCitiesUpTo, activeDistrictId + 1) as DistrictId)
+            : prev.unlockedNewCitiesUpTo;
 
         const nextBadges = new Set(prev.badges);
         nextBadges.add(badgeTitle);
@@ -191,7 +205,8 @@ export default function App() {
 
         return {
           ...prev,
-          unlockedUpTo: nextUnlocked,
+          unlockedUpTo: nextUnlockedClassic,
+          unlockedNewCitiesUpTo: nextUnlockedNew,
           badges: Array.from(nextBadges),
           districts: {
             ...prev.districts,
@@ -284,6 +299,26 @@ export default function App() {
         return <District5Tasamuh key={runKey} {...commonProps} />;
       case 6:
         return <District6Khuluq key={runKey} {...commonProps} />;
+      case 7:
+        return <District7Birr key={runKey} {...commonProps} />;
+      case 8:
+        return <District8Taawun key={runKey} {...commonProps} />;
+      case 9:
+        return <District9Waqt key={runKey} {...commonProps} />;
+      case 10:
+        return <District10Ilm key={runKey} {...commonProps} />;
+      case 11:
+        return <District11Shukr key={runKey} {...commonProps} />;
+      case 12:
+        return <District12Adl key={runKey} {...commonProps} />;
+      case 13:
+        return <District13Ikhlas key={runKey} {...commonProps} />;
+      case 14:
+        return <District14Ihsan key={runKey} {...commonProps} />;
+      case 15:
+        return <District15Haya key={runKey} {...commonProps} />;
+      case 16:
+        return <District16Azm key={runKey} {...commonProps} />;
     }
   };
 
@@ -326,6 +361,9 @@ export default function App() {
               classChallenge: { ...p.classChallenge, currentTeamIndex: idx },
             }))
           }
+          onToggleTeacherUnlockAll={() =>
+            setProgress((p) => ({ ...p, teacherUnlockAll: !p.teacherUnlockAll }))
+          }
           onToggleMute={toggleMute}
           onGoStart={() => setScreen('start')}
         />
@@ -350,9 +388,9 @@ export default function App() {
           gemsEarned={lastResult.gemsEarned}
           accuracy={lastResult.accuracy}
           streakBadgeEarned={lastResult.streakBadgeEarned}
-          hasNextDistrict={activeDistrictId < 6}
+          hasNextDistrict={activeDistrictId < 16}
           onNext={() => {
-            if (activeDistrictId < 6) {
+            if (activeDistrictId < 16) {
               const nextId = (activeDistrictId + 1) as DistrictId;
               setActiveDistrictId(nextId);
               setScreen('district-intro');

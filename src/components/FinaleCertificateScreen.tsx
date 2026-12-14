@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, Printer, RotateCcw } from 'lucide-react';
-import { CREDITS, FINALE_QUOTE } from '../data/texts';
+import { CREDITS, DISTRICT_ORDER, FINALE_QUOTE } from '../data/texts';
 import type { GameProgress } from '../types/game';
 import { HeroineSvg, NoorSvg } from './Characters';
 import { Logo } from './Logo';
@@ -19,6 +19,7 @@ export const FinaleCertificateScreen: React.FC<FinaleCertificateScreenProps> = (
   const playerName = progress.profile?.nickname || 'سفيرة الأخلاق';
   const schoolName =
     progress.profile?.stage === 'high' ? CREDITS.highSchool : CREDITS.middleSchool;
+  const completedCount = DISTRICT_ORDER.filter((id) => progress.districts[id].completed).length;
   const formattedDate = new Date().toLocaleDateString('ar-SA', {
     year: 'numeric',
     month: 'long',
@@ -119,9 +120,11 @@ export const FinaleCertificateScreen: React.FC<FinaleCertificateScreenProps> = (
           </p>
 
           <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#1E2147]/90">
-            من <span className="font-bold">{schoolName}</span>، لإتمامها أحياء مدينة النور الستة
-            بجدارة وتميّز في الأمانة والصدق والكلام الطيب والاحترام والتسامح وحسن الخلق،
-            سائلين الله لها دوام التوفيق والنور.
+            من <span className="font-bold">{schoolName}</span>، لإتمامها{' '}
+            {completedCount === DISTRICT_ORDER.length
+              ? 'جميع محطات مدينة النور الست عشرة'
+              : `${completedCount} من محطات مدينة النور الست عشرة`}{' '}
+            بجدارة وتميّز في القيم والأخلاق الإسلامية، سائلين الله لها دوام التوفيق والنور.
           </p>
 
           {/* Footer signatures */}
